@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import wave from '@/assets/home/wave.png';
+import { identity } from '@/data/identity';
+---
+
+<header class="profile">
+  <h1 class="profile-name">
+    <span class="profile-signature" lang="hi">
+      {identity.nameHi}
+    </span>
+    <span class="profile-display" lang="en">
+      {identity.name}
+    </span>
+  </h1>
+  <Image src={wave} alt="" class="profile-fold" loading="eager" quality={95} />
+  <p class="profile-role">{identity.role}.</p>
+  <p class="profile-intro rich">
+    {identity.title} at <a href={identity.orgUrl}>{identity.org}</a>, {identity.work}. I also make
+    films for <a href={identity.youtube.url}>{identity.youtube.name}</a>.
+  </p>
+</header>

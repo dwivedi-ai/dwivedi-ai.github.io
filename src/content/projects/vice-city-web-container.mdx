@@ -1,0 +1,35 @@
+---
+title: Vice City Web Container
+description: An experimental browser delivery system that gets Vice City running sooner on a slow connection.
+date: 2026-11-03
+tags: [Systems, Performance]
+stack: [WebAssembly, Docker, Caddy, JavaScript]
+repo: https://github.com/dwivedi-ai/vice-city-web-container
+---
+
+## What has to load first?
+
+The first street needs a fraction of the files in a game installation. Waiting
+for all of them before showing the menu makes a slow connection part of the
+game’s opening sequence.
+
+I worked on packaging, conversion and delivery. The WebAssembly engine and
+browser port come from the [DOS.Zone team](https://dos.zone/revcdos). The
+repository contains neither the game files nor the engine binaries. You supply
+your own installation.
+
+## Getting to the first street
+
+One container serves the files through Caddy. The browser starts with a small
+core, fetches related models and textures together and prepares the first scene
+while the engine starts. It can choose lighter textures on a slow connection and
+reuse data it has already downloaded.
+
+## Measuring the wait
+
+With an empty cache, original textures, 6 Mbps and 80 ms of latency, the Start
+button became available in 11.5 seconds, down from 105. The first playable
+street took 71.7 seconds including the intro, down from 163.6.
+
+These are individual observations from a local comparison. I’d want repeated
+runs on different devices before treating the numbers as typical.

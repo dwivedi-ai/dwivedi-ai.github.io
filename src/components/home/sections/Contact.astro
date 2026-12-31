@@ -1,0 +1,27 @@
+---
+import { contact } from '@/data/contact';
+---
+
+<div>
+  <p class="mb-4 text-body leading-prose text-[var(--ink-2)]">
+    The best way to reach me is email. I read everything. Send me your work, disagree with something
+    here, or just say hello.
+  </p>
+  <ul class="ui-type list-none text-ui">
+    {contact.map((c) => (
+      <li class="flex items-baseline gap-4">
+        <a
+          href={c.href}
+          class="contact-link"
+          {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          <span class="w-label shrink-0 text-meta uppercase tracking-label text-[var(--muted)]">
+            {c.label}
+          </span>
+          <span>{c.value}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

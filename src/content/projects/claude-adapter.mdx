@@ -1,0 +1,66 @@
+---
+title: Claude Adapter
+description: A local server that speaks the Anthropic Messages API and answers by running the Claude Code CLI on your own subscription.
+date: 2026-09-24
+tags: [Tools, Systems]
+stack: [Python, FastAPI, Claude Code, MCP]
+repo: https://github.com/dwivedi-ai/claude-adapter
+---
+
+## The problem
+
+The Anthropic SDK, curl scripts and most research tooling speak the Messages
+API. A Claude subscription pays for Claude Code, which is a command-line tool.
+I wanted the first on top of the second for personal research: trying prompts,
+running a small batch, prototyping against the SDK. And I wanted it without
+doing anything that could put the account at risk.
+
+## What it does
+
+It is a local server that answers `POST /v1/messages` by running the official
+`claude -p` under your own login. Point the SDK, or anything that accepts a
+`base_url`, at `127.0.0.1:8787` and requests and responses come back in the
+API's shape: real token streaming, multi-turn conversations with prompt
+caching, images and PDFs, client tools, thinking and effort settings, and
+API-shaped errors so the SDK's exceptions still work.
+
+## How it works
+
+The Messages API is stateless; the CLI keeps sessions. The adapter bridges the
+two by recognising a conversation it produced from its own index and continuing
+it with `--resume --fork-session`, so the CLI supplies the real earlier turns
+and caching works. Forking means any earlier point can be branched from.
+History it did not produce is rejected with a 400 rather than faked, because
+the CLI has no public way to load arbitrary history.
+
+Tools reach the model through a small MCP server. When the model calls one, the
+adapter returns `stop_reason: "tool_use"` while the CLI process **waits inside
+the tool call**; your `tool_result` in the next request resumes that same
+process. Nothing is replayed or reconstructed.
+
+It is honest about the gaps. Features it emulates (`stop_sequences`,
+`tool_choice`) and parameters it cannot honour (`temperature`, `top_p`) are
+named in response headers on every request, and the few undocumented CLI flags
+it relies on are listed and flagged when used.
+
+## Account safety as the design constraint
+
+Only the real `claude` binary talks to Anthropic. The adapter never reads or
+replays the OAuth token and never writes into `~/.claude`. It never retries: on
+a rate limit it refuses locally with a 429 until the reset the CLI reported. It
+stops if the account moves onto paid extra usage, runs at most two CLI processes
+at once, listens only on localhost, and runs the CLI with every built-in tool
+disabled, in an empty directory, so the model cannot read files or run
+commands.
+
+## Where it stands
+
+Version 0.1, MIT-licensed, verified against Claude Code 2.1.282 on Linux. An
+offline test suite runs against a fake `claude` that is a real MCP client, so it
+costs no quota; a live smoke test checks a new CLI version in about twenty small
+requests.
+
+It is for personal use with your own subscription, within Anthropic's terms,
+and is not affiliated with Anthropic. One caveat for research: the CLI adds its
+own context and `temperature` cannot be set, so results are not comparable with
+bare API runs. It is for exploration and pilots, not publishable numbers.

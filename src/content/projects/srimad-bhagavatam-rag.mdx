@@ -1,0 +1,44 @@
+---
+listed: false
+title: Srimad Bhagavatam RAG
+description: A retrieval-augmented chatbot that answers only from Srila Prabhupada's purports, and refuses everything else.
+date: 2025-04-09
+tags: [Retrieval, Tools]
+stack: [Python, ChromaDB, sentence-transformers, Gemini, Flask]
+repo: https://github.com/dwivedi-ai/srimadbhagvat_rag
+---
+
+## The problem
+
+Ask a general model about scripture and it will answer from everything it has
+ever read, blending commentaries, summaries and its own paraphrase. For a text
+where the commentary *is* the point, that is not a small inaccuracy. What I
+wanted was a system that could only answer from one source, and would say so
+when the source did not cover the question.
+
+## What it does
+
+It answers questions about the Srimad Bhagavatam strictly from Srila
+Prabhupada's purports, and cites the references it used.
+
+## How it works
+
+The pipeline is four stages, each its own script:
+
+- **Scrape.** Purports are collected from vedabase.io.
+- **Index.** Each purport is embedded with `sentence-transformers` into a
+  persistent ChromaDB collection.
+- **Retrieve.** A query pulls the top-k relevant purports and builds a prompt
+  constrained to them.
+- **Serve.** A Flask API with a simple HTML front end.
+
+Generation is Gemini 1.5 Flash, prompted to answer only from the retrieved
+purports and to cite what it used. The constraint is the whole design: without
+it this is a chatbot that has read some scripture, which is exactly what it is
+trying not to be.
+
+## Where it stands
+
+Complete and working locally. It is not deployed anywhere, so there is nothing
+to try without running it yourself. Its vector index also lives in a separate
+repository as a single large archive, which is the wrong place for it.

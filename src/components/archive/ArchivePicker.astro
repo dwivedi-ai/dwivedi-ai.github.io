@@ -1,0 +1,81 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  options: { value: string; label: string }[];
+}
+const { id, label, options } = Astro.props;
+---
+
+<div class="archive-picker">
+  <span id={`${id}-label`} class="ui-type text-meta uppercase tracking-label text-[var(--muted)]">
+    {label}
+  </span>
+  <input type="hidden" id={id} value={options[0].value} />
+  <details>
+    <summary aria-labelledby={`${id}-label ${id}-value`}>
+      <span id={`${id}-value`}>{options[0].label}</span>
+    </summary>
+    <div class="picker-options" role="group" aria-labelledby={`${id}-label`}>
+      {options.map((option, index) => (
+        <button
+          type="button"
+          data-value={option.value}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  </details>
+</div>
+
+<script>
+  for (const picker of document.querySelectorAll('.archive-picker')) {
+    const details = picker.querySelector('details')!;
+    const trigger = details.querySelector('summary')!;
+    const valueLabel = trigger.querySelector('span')!;
+    const input = picker.querySelector('input')!;
+    const choices = [...details.querySelectorAll('button')];
+
+    input.addEventListener('change', () => {
+      for (const choice of choices) {
+        const selected = choice.dataset.value === input.value;
+        choice.setAttribute('aria-pressed', String(selected));
+        if (selected) valueLabel.textContent = choice.textContent.trim();
+      }
+    });
+
+    for (const choice of choices) {
+      choice.addEventListener('click', () => {
+        input.value = choice.dataset.value!;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        details.open = false;
+        trigger.focus();
+      });
+    }
+
+    details.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && details.open) {
+        details.open = false;
+        trigger.focus();
+      }
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      const index = choices.indexOf(document.activeElement as HTMLButtonElement);
+      details.open = true;
+      const next =
+        index < 0
+          ? choices.findIndex((item) => item.getAttribute('aria-pressed') === 'true')
+          : (index + (event.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length;
+      choices[next].focus();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !picker.contains(event.target)) details.open = false;
+    });
+    picker.addEventListener('focusout', (event) => {
+      if (event instanceof FocusEvent && !picker.contains(event.relatedTarget as Node | null))
+        details.open = false;
+    });
+  }
+</script>

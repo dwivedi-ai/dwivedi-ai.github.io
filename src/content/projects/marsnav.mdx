@@ -1,0 +1,88 @@
+---
+title: marsnav
+description: LiDAR terrain analysis and autonomous path planning for drones flying over Mars-analogue terrain.
+date: 2025-01-15
+tags: [Robotics, Planning, Systems]
+stack: [Python, NumPy, scikit-learn, LiDAR, "A*", "RRT*"]
+repo: https://github.com/dwivedi-ai/marsnav
+---
+
+## The problem
+
+This was written for **IRoC-U 2025**, ISRO's robotics challenge, whose 2025 theme
+*Fly Me on Mars* asked students to build Autonomous Navigation for an Aerial
+Vehicle: take off vertically, scan and map a simulated Martian arena, pick a safe
+landing zone unaided, and return to base, all without GNSS, pseudolite or
+reflector arrays.
+
+This package is the *terrain half* of that problem. It is independent student
+work, not endorsed by or affiliated with ISRO.
+
+That last constraint is the whole reason this exists. If nothing outside the
+vehicle can tell it where it is, the terrain in front of it is the only thing
+left to navigate by. So the scan is not a nice-to-have layer on top of a
+position estimate; it *is* the position estimate, and everything downstream has
+to be built out of it.
+
+Given a LiDAR scan of the arena, then: get the vehicle from where it is to
+somewhere useful without hitting anything sticking up out of the ground. The
+problem has a specific shape, and every design decision follows from it:
+
+- **The sensor gives you a point cloud, not a map.** Millions of scattered
+  returns have to become a regular grid before anything can reason about them,
+  and the gridding has to be honest about where there were no returns at all.
+- **The hazard is vertical.** A drone at 10 m above ground does not care about a
+  gentle thirty-degree slope. It cares very much about a 12 m boulder.
+  Traversability is about clearance, not gradient.
+- **The vehicle is not a point.** A gap two cells wide is not a gap if the
+  airframe is three cells across.
+- **It has to land.** Finding somewhere flat, smooth, big enough *and* reachable
+  is a separate problem from finding a route to it.
+
+## What it does
+
+It turns a raw point cloud into four things a drone can act on: an elevation
+model, a map of where it is safe to fly, a ranked list of places it can land,
+and a collision-free flight plan with a terrain-following altitude profile.
+
+## How it works
+
+The pipeline runs point cloud to DEM to terrain metrics to cost map to path to
+flight plan, and each stage is a module you can use on its own.
+
+**Point cloud to DEM.** Every point drops into the cell containing it, and the
+cell takes the *maximum* of the points that landed there, because the relevant
+height of a cell containing a boulder is the top of the boulder, not its average
+with the sand beside it. Cells that got no returns are filled so gradients stay
+defined, but the fill is recorded rather than hidden: one array says which cells
+were actually measured, another says how far away the nearest real measurement
+was. The cost map later refuses to fly over terrain interpolated from too far.
+
+**DEM to terrain metrics.** Slope uses Horn's eight-neighbour estimator, which
+is far less noisy on real LiDAR than a two-point difference. Roughness is
+plane-detrended: a least-squares plane is fitted to each window and the RMS
+residual is what gets reported, which separates *bumpy* from *tilted*. A smooth
+thirty-degree ramp scores zero roughness, which is correct, and which the naive
+standard-deviation metric gets badly wrong.
+
+k-means then groups cells into terrain classes, and the clusters are re-labelled
+by hazard afterwards, so class 0 is always the safest whatever k-means happened
+to number them.
+
+**Cost map to plan.** Obstacles are inflated by the airframe radius so the
+planner cannot thread a gap the vehicle does not fit through. A* and RRT* are
+both available, followed by a smoothing pass, and the result is a waypoint list
+with an above-ground-level profile that follows the terrain.
+
+## Where it stands
+
+It first ran as IRoC-U competition code, a script and a pile of notebooks. This
+repository is that work refactored for publication: reorganised into a library,
+hardened, tested and documented, with `docs/what-changed.md` recording what the
+refactor changed and why.
+
+Nothing here has flown on real hardware. The world is a 2.5-D heightfield, so
+overhangs and caves cannot be represented, and the thresholds describe a small
+multirotor by plausible assumption rather than by calibration. The natural next
+steps are true 3-D planning instead of plan-then-lift, D* Lite for replanning as
+new scans arrive, and a MAVLink waypoint writer.

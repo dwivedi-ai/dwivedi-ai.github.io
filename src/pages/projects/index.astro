@@ -1,0 +1,50 @@
+---
+import ArchiveLayout from '@/layouts/ArchiveLayout.astro';
+import ProjectRow from '@/components/archive/ProjectRow.astro';
+import { site } from '@/config/site';
+import ListToolbar from '@/components/archive/ListToolbar.astro';
+import { getProjectGroups, collectProjectTags } from '@/lib/projects';
+
+const { projects, selected, rest } = await getProjectGroups();
+const tags = collectProjectTags(projects);
+---
+
+<ArchiveLayout
+  heading="Projects"
+  title={`Projects · ${site.name}`}
+  description="Design tools, coding agents, experiments and software for film and language."
+>
+  <Fragment slot="intro">
+    Tools I use to design, write and make films, and experiments in how machines learn and work.
+  </Fragment>
+
+  <ListToolbar noun="project" tags={tags} label="Search projects" />
+
+  <main class="mt-8">
+    {selected.length > 0 && (
+      <section data-group>
+        <h2 class="eyebrow">Selected</h2>
+        <ul data-list class="mt-4 list-none">
+          {selected.map((p) => (
+            <ProjectRow project={p} spacious />
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {rest.length > 0 && (
+      <section data-group>
+        <h2 class="eyebrow mt-14">Everything else</h2>
+        <ul data-list class="mt-4 list-none">
+          {rest.map((p) => (
+            <ProjectRow project={p} spacious />
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p id="empty" hidden class="py-10 text-base leading-relaxed text-[var(--muted)]">
+      Nothing matches that. Try a different word, or clear the filters.
+    </p>
+  </main>
+</ArchiveLayout>

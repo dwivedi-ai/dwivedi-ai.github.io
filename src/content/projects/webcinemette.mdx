@@ -1,0 +1,28 @@
+---
+title: WebCinemette
+description: A movie player for Chrome that opens a local folder, finds subtitles and remembers where you stopped.
+date: 2026-12-08
+tags: [Film, Web]
+stack: [JavaScript, File System Access API, CSS]
+repo: https://github.com/dwivedi-ai/WebCinemette
+preview: ../../assets/projects/webcinemette.png
+previewAlt: The WebCinemette library with sample films, artwork from Liquid Glass and this site and playback progress.
+---
+
+## A folder of films
+
+Point WebCinemette at a folder and it turns the files into a library. It pulls
+poster frames from the films themselves and keeps your place when you stop
+watching. The files stay on your disk.
+
+## The small details
+
+The player looks beside each film for subtitles, labels the available languages
+and lets you adjust timing. There is no upload queue or server to run. Chrome
+already handles playback, including hardware decoding where available.
+
+## The trade-off
+
+The player ships about 35 KB of compressed JavaScript. Relying on the browser
+keeps it small, but also means a codec the browser cannot decode stays
+unplayable. The player explains the problem when that happens.

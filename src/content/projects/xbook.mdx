@@ -1,0 +1,45 @@
+---
+listed: false
+title: xbook
+description: A command-line tool that exports your X bookmarks to clean JSON, read-only by design.
+date: 2026-05-15
+tags: [Tools]
+stack: [Python, Playwright, uv]
+repo: https://github.com/dwivedi-ai/xbook
+---
+
+## The problem
+
+Bookmarks on X accumulate for years and there is no way to get them out. They
+are a genuine reading list and a genuine research input, and they are trapped
+behind an interface that only lets you scroll.
+
+## What it does
+
+It exports every bookmark to a single `bookmarks.json`: tweet id, author, full
+text including expanded long-form note tweets, timestamp, source URL, and the
+best-quality media URLs.
+
+## How it works
+
+Playwright drives a headless Chromium using your existing session, and the tool
+intercepts the `Bookmarks` GraphQL response rather than scraping the rendered
+page. Reading the API response directly is what makes the extraction stable
+against layout changes.
+
+Session cookies come either from a `.env` file or straight out of a Firefox
+profile's `cookies.sqlite`, through an interactive setup wizard.
+
+It is **read-only on purpose**. It never posts, likes or follows, and that is a
+safety property rather than a missing feature: write automation is what
+anti-abuse systems flag, so a tool that only reads stays uninteresting to them.
+
+Operationally it behaves: a thirty-second cooldown between fetches, a warning
+when rate-limit headroom drops below twenty percent, and a structured JSONL log
+of every run.
+
+## Where it stands
+
+Finished and packaged. It installs with a single `uv tool install` straight from
+the repository, which makes it the one thing here you can run without cloning
+anything.

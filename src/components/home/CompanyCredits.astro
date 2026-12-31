@@ -1,0 +1,54 @@
+---
+import { companies } from '@/data/companies';
+// Two identical halves for a seamless loop. Repeat the set inside each half
+// so even the widest desktop viewport is covered for the entire cycle.
+const groups = [false, true];
+const credits = [...companies, ...companies];
+---
+
+<section aria-labelledby="companies-h" class="company-strip">
+  <h2 id="companies-h">Worked with</h2>
+  <div class="credit-window" id="company-logos">
+    <div class="credit-track">
+      {groups.map((duplicate) => (
+        <ul aria-hidden={duplicate || undefined}>
+          {credits.map((company, index) => (
+            <li aria-hidden={index >= companies.length || undefined}>
+              {company.logo && (
+                <img
+                  src={company.logo}
+                  alt={company.label ? '' : company.name}
+                  class={company.markSize}
+                  decoding="async"
+                />
+              )}
+              {(company.label || !company.logo) && <span>{company.label ?? company.name}</span>}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <button
+    class="credit-switch"
+    type="button"
+    aria-controls="company-logos"
+    aria-label="Pause company logos"
+    hidden
+  >
+    <svg viewBox="0 0 16 16" class="size-3.5" fill="currentColor" aria-hidden="true">
+      <path class="credit-pause" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z" />
+      <path class="credit-play" d="M4 2.5 13 8 4 13.5z" />
+    </svg>
+  </button>
+</section>
+<script>
+  const control = document.querySelector<HTMLButtonElement>('.credit-switch');
+  if (control) {
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      const paused = control.closest('section')!.toggleAttribute('data-paused');
+      control.setAttribute('aria-label', paused ? 'Resume company logos' : 'Pause company logos');
+    });
+  }
+</script>

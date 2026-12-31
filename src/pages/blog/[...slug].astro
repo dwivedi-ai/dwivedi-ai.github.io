@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import ReaderLayout from '@/layouts/ReaderLayout.astro';
+import { fullDate } from '@/lib/dates';
+import { getPublishedPosts } from '@/lib/posts';
+import { readingTimeFor } from '@/lib/reading-time';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, date, tag } = post.data;
+const { Content, headings } = await render(post);
+---
+
+<ReaderLayout
+  collection="blog"
+  title={title}
+  description={description}
+  cover={post.data.cover}
+  italicEnding={post.data.italicEnding}
+  showDescription={post.data.showDescription}
+  date={date}
+  dateLabel={fullDate.format(date)}
+  tags={[tag]}
+  readingTime={readingTimeFor(post)}
+  ogImage={`/og/${post.id}.png`}
+  headings={headings}
+>
+  <Content />
+</ReaderLayout>

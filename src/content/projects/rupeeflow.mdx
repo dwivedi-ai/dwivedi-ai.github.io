@@ -1,0 +1,42 @@
+---
+listed: false
+title: RupeeFlow
+description: A personal finance tracker where you can type what you spent in plain language and get a structured transaction.
+date: 2026-04-05
+tags: [Full-stack]
+stack: [Go, Python, spaCy, PostgreSQL, React, Docker]
+repo: https://github.com/dwivedi-ai/rupeeflow
+---
+
+## The problem
+
+Expense trackers fail for the same reason every time: entering a transaction is
+more work than the transaction was worth. Category dropdowns and amount fields
+are friction at exactly the moment you have least patience for it.
+
+## What it does
+
+You type "spent 500 rs on groceries" and it becomes a structured transaction:
+amount, category, date. Around that it is a normal finance app, with a
+dashboard, analytics, transaction editing and PDF export.
+
+## How it works
+
+The backend is a pair of services. A **Go core API** owns the data: chi-style
+handlers, PostgreSQL access generated with `sqlc`, Google OAuth for sign-in and
+JWT middleware for everything after it. A separate **Python service** does the
+language work, using spaCy to parse a free-text entry into the fields the Go API
+expects.
+
+Splitting them means the parsing can be wrong, slow or replaced without putting
+the ledger at risk.
+
+`docker-compose` brings up Postgres and both services together. The frontend is
+React with Vite and Tailwind.
+
+## Where it stands
+
+The most conventional engineering here, and the least tidy. The README documents
+the backend only and never mentions that a complete frontend exists, and the
+frontend still carries scratch files from development. Both are worth fixing
+before this is the first thing anyone sees.

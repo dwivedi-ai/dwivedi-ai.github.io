@@ -1,0 +1,46 @@
+---
+import ArchiveLayout from '@/layouts/ArchiveLayout.astro';
+import { site } from '@/config/site';
+---
+
+<ArchiveLayout
+  heading="404"
+  title={`Not found · ${site.name}`}
+  description="That page does not exist."
+>
+  <Fragment slot="intro">This one got away.</Fragment>
+
+  <main class="rich mt-8 max-w-reading space-y-5 text-body leading-prose text-[var(--muted)]">
+    <p>
+      Either I moved this page, renamed it, or linked to something that never existed in the first
+      place. I obsess over questions most people would consider unnecessary, so missing{' '}
+      <em>does this URL resolve?</em> is a little embarrassing.
+    </p>
+    <p>The writing is the best place to start again. That is where the substance lives.</p>
+  </main>
+
+  <nav
+    aria-label="Recovery"
+    class="ui-type mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 text-ui"
+  >
+    <span class="inline-flex items-center gap-x-4 whitespace-nowrap">
+      <a href="/blog" class="u-link hit">
+        Read the writing
+      </a>
+      <span aria-hidden="true" class="text-[var(--faint)]">
+        ·
+      </span>
+    </span>
+    <span class="inline-flex items-center gap-x-4 whitespace-nowrap">
+      <a href="/" class="u-link hit">
+        Home
+      </a>
+      <span aria-hidden="true" class="text-[var(--faint)]">
+        ·
+      </span>
+    </span>
+    <a href="/#contact" class="u-link hit">
+      Contact
+    </a>
+  </nav>
+</ArchiveLayout>

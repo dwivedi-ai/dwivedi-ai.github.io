@@ -1,0 +1,26 @@
+---
+title: ytdown
+description: A local download queue that prepares MP4 video for editing in Premiere Pro and extracts audio as MP3.
+date: 2026-12-06
+tags: [Film, Tools]
+stack: [Python, yt-dlp, FFmpeg]
+repo: https://github.com/dwivedi-ai/ytdown
+preview: ../../assets/projects/ytdown.png
+previewAlt: The ytdown format selector and queue showing the progress of several downloads.
+---
+
+## From a link to the timeline
+
+An MP4 extension tells you the container a video came in. It tells you very
+little about whether your editor can read the video inside. I wanted a folder of
+clips I could put straight on a Premiere timeline.
+
+## A predictable output
+
+Paste a batch of links and choose a format. The queue downloads several items in
+parallel into a dated folder. For video, the output uses H.264 and AAC.
+Higher-resolution sources in other codecs need a conversion pass, which trades
+processing time for a predictable editing format.
+
+The interface runs locally on Windows and Linux. You can also choose MP3 when
+you only need the audio.

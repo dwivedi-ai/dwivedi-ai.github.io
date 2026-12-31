@@ -1,0 +1,22 @@
+---
+import ArchiveLayout from '@/layouts/ArchiveLayout.astro';
+import PostList from '@/components/archive/PostList.astro';
+import { site } from '@/config/site';
+import { getPublishedPosts, collectTags, PAGE_SIZE, totalPages } from '@/lib/posts';
+
+const posts = await getPublishedPosts();
+const pages = totalPages(posts.length);
+---
+
+<ArchiveLayout
+  heading="Writing"
+  title={`Writing · ${site.name}`}
+  description="Essays and research notes."
+>
+  <Fragment slot="intro">
+    Machine learning, the systems it runs on, and whatever else I have thought about long enough to
+    write down.
+  </Fragment>
+
+  <PostList posts={posts.slice(0, PAGE_SIZE)} tags={collectTags(posts)} page={1} pages={pages} />
+</ArchiveLayout>

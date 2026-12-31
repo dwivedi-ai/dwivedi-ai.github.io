@@ -1,0 +1,11 @@
+---
+import ProjectRow from '@/components/archive/ProjectRow.astro';
+import { getProjectGroups } from '@/lib/projects';
+const { selected } = await getProjectGroups();
+---
+
+<ul class="featured-projects">
+  {selected.map((project) => (
+    <ProjectRow project={project} />
+  ))}
+</ul>

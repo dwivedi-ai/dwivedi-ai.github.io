@@ -1,0 +1,18 @@
+---
+interface Props {
+  collection: 'blog' | 'projects';
+}
+const { collection } = Astro.props;
+const label = collection === 'blog' ? 'Writing' : 'Projects';
+---
+
+<nav class="reader-nav" aria-label="Reading navigation">
+  <a href={`/${collection}/`} class="u-link">
+    <span>
+      <span aria-hidden="true">←</span> {label}
+    </span>
+  </a>
+  <a href="/" class="u-link">
+    Home <span aria-hidden="true">↗</span>
+  </a>
+</nav>

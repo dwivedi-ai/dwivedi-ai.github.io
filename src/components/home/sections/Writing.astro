@@ -1,0 +1,23 @@
+---
+import { getFeaturedPosts } from '@/lib/posts';
+import PostRow from '@/components/archive/PostRow.astro';
+
+const featured = await getFeaturedPosts();
+---
+
+<figure class="writing-quote">
+  <blockquote>
+    “Writing is perhaps the <em>greatest of human inventions.”</em>
+  </blockquote>
+  <figcaption>Carl Sagan</figcaption>
+</figure>
+<p class="writing-intro">
+  I write about things that I find really interesting and confusing and beautiful. And I hope you
+  find something worth carrying with you.
+</p>
+
+<ol class="essay-list">
+  {featured.map((post) => (
+    <PostRow post={post} />
+  ))}
+</ol>

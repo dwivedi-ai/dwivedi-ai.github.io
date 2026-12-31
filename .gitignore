@@ -1,1 +1,24 @@
-node_modules
+# Dependencies and build output — all reproducible from package-lock.json.
+node_modules/
+dist/
+# Astro's generated content types; `npm run check` regenerates them.
+.astro/
+
+# Local environment (SITE_URL etc. belong here, not in the repo).
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+*.log
+
+# Machine-local tools, scratch checks and the separate reference app.
+/.aws/
+/.codex/
+/.agents/
+/.verification/
+/ankit-dwivedi/
+/ankit-dwivedi.zip
+
+# Unpublished writing stays local.
+/archive/

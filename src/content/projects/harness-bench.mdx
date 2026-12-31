@@ -1,0 +1,34 @@
+---
+title: Harness Bench
+description: A benchmark that gives four coding agents the same model and tasks, then compares their work, time and token use.
+date: 2026-12-21
+tags: [Agents, Evaluation]
+stack: [Python, Claude Code, Codex, OpenCode, Qwen Code]
+repo: https://github.com/dwivedi-ai/harness-bench
+---
+
+## Holding the model constant
+
+If I switch both the coding agent and its model, I have two possible
+explanations for a different result. Harness Bench runs Claude Code, Codex,
+OpenCode and Qwen Code against the same model endpoint. Hidden tests grade their
+changes.
+
+## What a pass hides
+
+In the example study, all four agents passed the same six small tasks through
+XO. A score of six out of six left little to compare. The requests told a
+different story.
+
+On one harder task, `ncar__geocat-comp-807`, Codex used about 670,000 prompt
+tokens. OpenCode used more than 9.5 million. The gap is large enough to matter
+even when the model is the same.
+
+## Interpreting the runs
+
+On the difficult tasks no harness produced a clean solution without looking up
+an upstream fix. A single valid run per harness per hard task cannot establish a
+ranking. The [run
+summaries](https://github.com/dwivedi-ai/harness-bench/tree/main/results/example)
+include the individual observations so readers can see what the comparison
+supports.

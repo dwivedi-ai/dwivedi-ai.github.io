@@ -1,0 +1,21 @@
+---
+import { notes } from '@/data/notes';
+---
+
+<p class="mb-6 text-body leading-copy text-[var(--ink-2)]">
+  Thoughts too small for an essay and too stubborn to let go of. They are dated, because I like
+  watching my thinking change, and some of them are probably wrong.
+</p>
+<ul class="list-none border-t border-[var(--rule)]">
+  {notes.map((n) => (
+    <li class="flex items-baseline justify-between gap-6 border-b border-[var(--rule)] py-3.5">
+      <span
+        class="rich font-serif text-body italic leading-normal text-[var(--ink-2)]"
+        set:html={n.text}
+      />
+      <span class="ui-type shrink-0 pt-1 text-meta uppercase tracking-label text-[var(--muted)]">
+        {n.date}
+      </span>
+    </li>
+  ))}
+</ul>

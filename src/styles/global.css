@@ -1,0 +1,59 @@
+@import 'tailwindcss' source(none);
+
+@import './theme.css';
+@import './base.css';
+@import './home.css';
+@import './archive.css';
+@import './reader.css';
+
+@source '../**/*.{astro,html,js,jsx,ts,tsx,md,mdx}';
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans/latin-variable.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Six Caps';
+  src: url('/fonts/six-caps/latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/editorial/InstrumentSerif-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/editorial/InstrumentSerif-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tiro Devanagari Hindi';
+  src: url('/fonts/editorial/TiroDevanagariHindi.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/editorial/GeistMono.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/editorial/JetBrainsMono.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
