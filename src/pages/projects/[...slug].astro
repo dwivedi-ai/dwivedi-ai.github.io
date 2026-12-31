@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import ReaderLayout from '@/layouts/ReaderLayout.astro';
+import ProjectDetails from '@/components/reader/ProjectDetails.astro';
+import { monthYear } from '@/lib/dates';
+import { getProjects } from '@/lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects(true);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, description, date, tags } = project.data;
+const { Content, headings } = await render(project);
+---
+
+<ReaderLayout
+  collection="projects"
+  title={title}
+  description={description}
+  date={date}
+  dateLabel={monthYear.format(date)}
+  tags={tags}
+  ogImage={`/og/project-${project.id}.png`}
+  headings={headings}
+>
+  <ProjectDetails slot="details" project={project} />
+  <Content />
+</ReaderLayout>

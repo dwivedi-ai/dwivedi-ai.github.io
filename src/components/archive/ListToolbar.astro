@@ -1,0 +1,71 @@
+---
+import ArchivePicker from '@/components/archive/ArchivePicker.astro';
+
+interface Props {
+  tags: string[];
+  noun: 'post' | 'project';
+  label: string;
+}
+
+const { tags, label, noun } = Astro.props;
+---
+
+<div id="controls" data-list-filter={noun} hidden class="mt-10">
+  <div class="relative">
+    <svg
+      class="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-[var(--faint)]"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.4"
+      aria-hidden="true"
+    >
+      <circle cx="7" cy="7" r="4.6" />
+      <path d="M10.4 10.4 14 14" stroke-linecap="round" />
+    </svg>
+    <input
+      id="q"
+      type="search"
+      class="field"
+      placeholder={label}
+      autocomplete="off"
+      aria-label={label}
+    />
+  </div>
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-3 sm:gap-x-8">
+    <ArchivePicker
+      id="tag"
+      label="Topic"
+      options={[
+        { value: '', label: 'All topics' },
+        ...tags.map((value) => ({ value, label: value.charAt(0) + value.slice(1).toLowerCase() })),
+      ]}
+    />
+    <ArchivePicker
+      id="sort"
+      label="Sort"
+      options={[
+        ...(noun === 'project' ? [{ value: 'featured', label: 'Featured' }] : []),
+        { value: 'new', label: 'Newest' },
+        { value: 'old', label: 'Oldest' },
+        { value: 'az', label: 'A–Z' },
+      ]}
+    />
+  </div>
+
+  <div class="col-span-full flex items-center justify-between">
+    <p
+      id="count"
+      class="ui-type text-meta uppercase tracking-label text-[var(--muted)]"
+      aria-live="polite"
+    />
+    <button type="button" class="clear-filters u-link text-ui" hidden>
+      Clear filters
+    </button>
+  </div>
+</div>
+
+<script>
+  import { initListFilter } from '../../scripts/list-filter';
+  initListFilter();
+</script>

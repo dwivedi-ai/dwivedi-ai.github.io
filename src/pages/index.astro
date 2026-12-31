@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CompanyCredits from '@/components/home/CompanyCredits.astro';
+import Section from '@/components/home/Section.astro';
+import { homeSections } from '@/data/navigation';
+import Hero from '@/components/home/Hero.astro';
+import About from '@/components/home/sections/About.astro';
+import CurrentFocus from '@/components/home/sections/CurrentFocus.astro';
+import Writing from '@/components/home/sections/Writing.astro';
+import Projects from '@/components/home/sections/Projects.astro';
+import Notes from '@/components/home/sections/Notes.astro';
+import Contact from '@/components/home/sections/Contact.astro';
+const components = {
+  projects: Projects,
+  writing: Writing,
+  focus: CurrentFocus,
+  about: About,
+  notes: Notes,
+  contact: Contact,
+};
+---
+
+<BaseLayout>
+  <div class="portfolio">
+    <main id="main">
+      <Hero />
+      <CompanyCredits />
+      {homeSections.map((section) => {
+        const Content = components[section.id];
+        return (
+          <Section
+            id={section.id}
+            heading={section.heading}
+            archive={'archive' in section ? section.archive : undefined}
+            intro={'intro' in section ? section.intro : undefined}
+          >
+            <Content />
+          </Section>
+        );
+      })}
+    </main>
+  </div>
+</BaseLayout>

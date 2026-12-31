@@ -1,0 +1,57 @@
+---
+import type { ProjectEntry } from '@/lib/projects';
+import ProjectPreview from '@/components/archive/ProjectPreview.astro';
+import { listAttributes } from '@/lib/list-attributes';
+import { monthYear } from '@/lib/dates';
+
+interface Props {
+  project: ProjectEntry;
+  spacious?: boolean;
+}
+
+const { project, spacious = false } = Astro.props;
+const { title, description, date, tags, stack, repo } = project.data;
+---
+
+<li
+  class="project-row"
+  {...(spacious && listAttributes(title, date, tags, [description, ...stack]))}
+>
+  {!spacious && <ProjectPreview project={project} card />}
+  <div class="project-heading">
+    <span class="item-title">
+      <a href={`/projects/${project.id}/`} class="entry-title">
+        {title}
+      </a>
+    </span>
+    <div class="project-date">
+      <time datetime={date.toISOString()}>{monthYear.format(date)}</time>
+      {repo && (
+        <a
+          href={repo}
+          class="u-link"
+          aria-label={`${title} on GitHub`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+  </div>
+  <div class="project-copy">
+    <p>{description}</p>
+    <p class="entry-meta">
+      {tags.map((t) => (
+        <span class="tag">{t}</span>
+      ))}
+    </p>
+    {stack.length > 0 && (
+      <p class="stack">
+        {stack.map((value) => (
+          <span>{value}</span>
+        ))}
+      </p>
+    )}
+  </div>
+</li>

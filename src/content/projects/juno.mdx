@@ -1,0 +1,33 @@
+---
+title: Juno
+description: A voice interface for Claude Code and Codex on Linux. Speak, interrupt a reply or switch to typing mid-conversation.
+date: 2026-12-31
+tags: [Agents, Speech]
+stack: [Python, FastAPI, WebSockets, Pocket TTS]
+repo: https://github.com/dwivedi-ai/juno
+selected: true
+position: 2
+preview: ../../assets/projects/juno.png
+previewAlt: Juno during a sample voice call with the conversation history and live transcript open.
+---
+
+## A conversation at the keyboard
+
+There are times when I can explain a problem in a sentence but need to type the
+name of a file exactly. Juno keeps both in the same conversation. I can talk
+through the problem, interrupt the reply and type a correction without starting
+over.
+
+## Taking turns
+
+A call opens in the browser. Juno listens for a pause, transcribes speech and
+passes the accepted text to the selected coding agent. The response comes back
+as speech and a transcript. If I miss a command or a filename, I can find it in
+the transcript.
+
+## What stays on the machine
+
+Speech recognition, pause detection and speech synthesis run locally. The coding
+agent still uses its configured provider. Accepted transcripts and typed
+messages go to that provider through the CLI, so a local microphone pipeline is
+only part of the privacy story.

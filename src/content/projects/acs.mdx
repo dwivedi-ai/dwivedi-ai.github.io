@@ -1,0 +1,39 @@
+---
+title: ACS
+description: A small compiler in C++ for a language of my own, written to understand how a compiler front end fits together.
+date: 2024-04-22
+tags: [Systems, Languages]
+stack: [C++]
+repo: https://github.com/dwivedi-ai/acs
+---
+
+## The problem
+
+You can read about lexing, parsing and evaluation and still not know how the
+pieces connect. The only way I found to fix that was to write one.
+
+## What it does
+
+ACS compiles a small language of my own design. It handles variable declaration
+across several type keywords (`let`, `int`, `float`, `double`), evaluates
+arithmetic expressions, prints with `println` and `print` using C++-style `<<`
+chaining, and reads input with `scan`.
+
+The whole thing builds with a single `g++` invocation.
+
+## How it works
+
+Source text goes through the standard front-end sequence: it is tokenised, the
+tokens are parsed into a structure the evaluator can walk, and expressions are
+resolved against a table of declared variables. The type keywords exist to make
+declaration explicit rather than to enforce a type system.
+
+## Where it stands
+
+Deliberately partial, and the README says so rather than implying otherwise.
+Strings inside variables are not implemented, and neither is control flow: no
+conditionals, no loops. It is a front end that works end to end on a small
+language, not a language you would write anything real in.
+
+I have left it that way because its purpose was understanding, and it served
+that.

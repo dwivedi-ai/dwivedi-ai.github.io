@@ -1,23 +1,49 @@
 {
-  "name": "dwivedi-ai",
-  "version": "1.0.0",
-  "description": "Portfolio",
-  "main": "app.js",
+  "name": "ankit-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro",
+    "lint": "eslint src *.mjs --max-warnings=0 && stylelint \"src/**/*.css\"",
+    "format": "prettier --write \"src/**/*.{astro,ts,mjs,css}\" \"*.mjs\"",
+    "format:check": "prettier --check \"src/**/*.{astro,ts,mjs,css}\" \"*.mjs\""
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/dwivedi-ai/dwivedi-ai.github.io.git"
-  },
-  "author": "Ankit Dwivedi",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/dwivedi-ai/dwivedi-ai.github.io/issues"
-  },
-  "homepage": "https://github.com/dwivedi-ai/dwivedi-ai.github.io#readme",
   "dependencies": {
-    "express": "^4.19.2",
-    "js-yaml": "^4.1.0"
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/react": "^4.0.0",
+    "@astrojs/rss": "^4.0.0",
+    "@astrojs/sitemap": "^3.7.3",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.1.0",
+    "katex": "^0.18.1",
+    "mermaid": "^11.16.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "satori": "^0.29.0",
+    "tailwindcss": "^4.0.0",
+    "unist-util-visit": "^5.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-astro": "^3.2.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "stylelint": "^18.1.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.74.0"
   }
 }

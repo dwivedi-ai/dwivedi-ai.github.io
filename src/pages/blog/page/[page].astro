@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ArchiveLayout from '@/layouts/ArchiveLayout.astro';
+import PostList from '@/components/archive/PostList.astro';
+import { site } from '@/config/site';
+import { getPublishedPosts, collectTags, PAGE_SIZE, totalPages } from '@/lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  const pages = totalPages(posts.length);
+
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => {
+    const page = i + 2;
+    return {
+      params: { page: String(page) },
+      props: {
+        posts: posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+        tags: collectTags(posts),
+        page,
+        pages,
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { posts, tags, page, pages } = Astro.props;
+---
+
+<ArchiveLayout
+  heading="Writing"
+  title={`Writing · page ${page} · ${site.name}`}
+  description="Essays and research notes."
+>
+  <Fragment slot="intro">
+    Page {page} of {pages}
+  </Fragment>
+
+  <PostList posts={posts} tags={tags} page={page} pages={pages} />
+</ArchiveLayout>

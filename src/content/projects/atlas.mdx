@@ -1,0 +1,79 @@
+---
+title: Atlas
+description: A harness that asks whether giving a coding agent more project context actually helps, and what it costs.
+date: 2026-07-01
+tags: [Agents, Evaluation]
+stack: [Python, Codex, Claude Code, Gemini CLI, Antigravity]
+repo: https://github.com/dwivedi-ai/atlas
+---
+
+## The problem
+
+Everyone agrees that giving a coding agent more context helps. Almost nobody can
+say how much, for a particular repository, or what it costs. The advice is
+generic: add a README, add per-directory notes, give it memory. Whether any of
+that pays for itself in *your* codebase is left as an exercise.
+
+## What it does
+
+It points a headless coding agent at a repo and a task, then runs that same task
+across a ladder of context environments, grades every run against a synthesised
+test battery, and charts the token cost of each rung.
+
+| Rung | What the agent gets |
+|---|---|
+| E0 | bare repo, orienting docs stripped |
+| E1 | `+ README` |
+| E2 | `+ AGENTS` |
+| E3 | `+ AGENTS + PROJECT` |
+| E4 | full scaffold, plus the agent's native context file and a memory skeleton |
+| E5 | `+` seeded memory: facts, constraints, preferences |
+| E6 | per-directory context rails and episodic memory |
+
+E0 is genuinely bare: the repo's own orienting documents are stripped first, and
+each environment's context is committed as a baseline so the agent's solution
+diff never quietly includes the documents that were injected into it.
+
+Four agent CLIs sit behind one interface, each with its own concurrency and its
+own native context filename: OpenAI Codex, Claude Code, Gemini CLI and Google
+Antigravity. Authentication is handled by refusing to handle it, so you log into
+the CLI yourself and no credentials pass through the harness.
+
+## Proving the grader
+
+The test battery is written by a model, so the question is not whether it runs
+but whether it *discriminates*. Synthesis floor-checks each criterion against the
+untouched repo, which establishes that it fails before the fix and quietly
+assumes it passes after.
+
+That assumption is false in a way the check cannot see. A criterion shaped
+`exit_code == 0 and <broken expression>` short-circuits on the base tree: the
+command exits non-zero, the broken half is never evaluated, and the criterion
+looks cleanly discriminating. It only breaks once a correct solution makes the
+command succeed.
+
+Measured in the field: **3 of 7 criteria scored "undecided" against a
+verified-correct solution**, which grades a finished run as unfinished. The fix
+is to prove the battery from both sides by handing the task known-good reference
+patches, so a criterion has to fail on the base *and* pass on a real solution
+before it is trusted.
+
+## A second instrument
+
+`--experiment wur` runs Workspace Uptake and Retention on the same machinery.
+Instead of asking whether richer context helps, it plants a single fact that cuts
+against the model's prior and measures whether that fact crosses four boundaries:
+**available, read, used, retained**. Arms differ only in where the fact sits and
+in what format, and a probe interrupts every one to three tool calls to ask which
+facts the agent currently believes are active.
+
+## Where it stands
+
+The ladder runs, the grader proof runs, and there is a dashboard over the job
+telemetry. The dashboard has not been updated for the uptake experiment: it still
+reads the ladder's record shape and labels environments E0 to E6, so uptake
+results go through a notebook instead.
+
+One deployment note recorded in the docs: planted tokens are derived from a salt
+plus public values, so the salt has to be set before collecting anything
+intended for publication, or every nonce in a checkout is recomputable.

@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { pageHref } from '@/lib/posts';
+import PostRow from '@/components/archive/PostRow.astro';
+import ListToolbar from '@/components/archive/ListToolbar.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  tags: string[];
+  page: number;
+  pages: number;
+}
+
+const { posts, tags, page, pages } = Astro.props;
+---
+
+{posts.length > 0 && <ListToolbar noun="post" tags={tags} label="Search writing" />}
+
+<main class="mt-8">
+  {posts.length === 0 ? (
+    <p class="text-[var(--muted)]">Nothing published yet. Soon.</p>
+  ) : (
+    <>
+      <ol id="list" data-list class="list-none">
+        {posts.map((post) => (
+          <PostRow post={post} archive />
+        ))}
+      </ol>
+
+      <p id="empty" hidden class="py-10 text-base leading-relaxed text-[var(--muted)]">
+        Nothing matches that. Try a different word, or clear the filters.
+      </p>
+    </>
+  )}
+  {pages > 1 && (
+    <nav
+      class="ui-type mt-10 flex items-center justify-between gap-4 border-t border-[var(--rule)] pt-6 text-ui"
+      aria-label="Pagination"
+    >
+      {page > 1 ? (
+        <a href={pageHref(page - 1)} class="u-link hit">
+          ← Newer
+        </a>
+      ) : (
+        <span class="text-[var(--faint)]">← Newer</span>
+      )}
+
+      <span class="text-meta uppercase tracking-label text-[var(--muted)]">
+        Page {page} of {pages}
+      </span>
+
+      {page < pages ? (
+        <a href={pageHref(page + 1)} class="u-link hit">
+          Older →
+        </a>
+      ) : (
+        <span class="text-[var(--faint)]">Older →</span>
+      )}
+    </nav>
+  )}
+</main>

@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import type { MarkdownHeading, ImageMetadata } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ReaderNav from '@/components/reader/ReaderNav.astro';
+import PostRail from '@/components/reader/PostRail.astro';
+import { site } from '@/config/site';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+  collection: 'blog' | 'projects';
+  title: string;
+  description: string;
+  cover?: ImageMetadata;
+  italicEnding?: string;
+  showDescription?: boolean;
+  date: Date;
+  dateLabel: string;
+  tags: string[];
+  readingTime?: string;
+  ogImage: string;
+  headings: MarkdownHeading[];
+}
+
+const { collection, title, description, date, dateLabel, tags, readingTime, ogImage, headings } =
+  Astro.props;
+const { cover, italicEnding } = Astro.props;
+const ending = italicEnding && title.endsWith(italicEnding) ? italicEnding : '';
+const published = date.toISOString();
+---
+
+<BaseLayout
+  title={`${title} · ${site.name}`}
+  description={description}
+  ogType="article"
+  ogImage={ogImage}
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={published} />
+    <meta property="article:author" content={site.author} />
+    {tags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
+  </Fragment>
+  <main class="reader-page">
+    <article>
+      <ReaderNav collection={collection} />
+      <header class="reader-opening">
+        <p class="entry-meta mb-4">
+          <time datetime={published}>{dateLabel}</time>
+          {readingTime && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{readingTime}</span>
+            </>
+          )}
+          {tags.map((tag) => (
+            <>
+              <span aria-hidden="true">·</span>
+              <span class="tag">{tag}</span>
+            </>
+          ))}
+        </p>
+        <h1>
+          {title.slice(0, title.length - ending.length)}
+          {ending && <em>{ending}</em>}
+        </h1>
+        {cover && (
+          <Image
+            class="article-cover"
+            src={cover}
+            alt=""
+            widths={[640, 1024, 1600, 2041]}
+            sizes="(max-width: 1140px) 90vw, 1024px"
+            loading="eager"
+            quality={90}
+          />
+        )}
+        {Astro.props.showDescription !== false && description && (
+          <p class="reader-deck">{description}</p>
+        )}
+        <slot name="details" />
+      </header>
+      <div class="reader-body">
+        <PostRail headings={headings} />
+        <div class="prose">
+          <slot />
+        </div>
+      </div>
+      <ReaderNav collection={collection} />
+    </article>
+  </main>
+</BaseLayout>
+
+<script>
+  const diagrams = document.querySelectorAll<HTMLElement>('pre.mermaid[data-mermaid]');
+  if (diagrams.length) {
+    const { default: mermaid } = await import('mermaid');
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'neutral',
+      securityLevel: 'strict',
+      fontFamily: 'var(--font-sans)',
+    });
+    await mermaid.run({ nodes: [...diagrams] });
+  }
+</script>

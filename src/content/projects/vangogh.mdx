@@ -1,0 +1,47 @@
+---
+title: vanGogh
+description: A local-first design editor where I can draw, ask a coding agent for changes and review each edit on the canvas.
+date: 2026-12-31
+tags: [Design, Agents, Systems]
+stack: [Rust, Skia, WebAssembly, TypeScript]
+repo: https://github.com/dwivedi-ai/vangogh-rust
+selected: true
+position: 1
+preview: ../../assets/projects/vangogh.png
+previewAlt: The vanGogh editor with three travel app screens, a layers panel and type controls.
+---
+
+## From a website to a canvas
+
+This site went through vanGogh. I brought its desktop, tablet and phone layouts
+into one file so I could work on the same page at three sizes. A screenshot
+would have let me point at the title. I wanted to be able to select the title,
+change its type and see what that would do to the rest of the page.
+
+## Inside the editor
+
+The editor runs in a browser. Rust holds the document model, Skia draws the
+canvas and WebAssembly brings the engine into the browser. A local server saves
+the project in a folder on disk.
+
+A frame can contain text, vector paths, images and other frames. With a fixed
+width on a card and a content-based height on its title, changing one word can
+push everything below it down a line. Nested layout lets that change travel
+through the document.
+
+## Reviewing an agent’s work
+
+Select a frame and ask Claude or Codex to make an edit. The proposed changes
+appear in a review where you can switch between versions and inspect individual
+properties. If you moved something while the agent was working, you can keep
+your newer edit.
+
+That last detail matters on a shared canvas. A prompt can take long enough for
+the design it refers to to change.
+
+## Taking work out
+
+I can export an image, share a portable design file or take the design tokens
+into code. The blue wave on this site and the illustration for [Accelerating
+into the Future](/blog/accelerating-into-the-future/) came out of that same
+file.

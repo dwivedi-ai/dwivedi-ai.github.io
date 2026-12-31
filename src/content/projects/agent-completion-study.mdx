@@ -1,0 +1,55 @@
+---
+title: Agent Completion Study
+description: A joint XO and Levanto study asking whether an agent's claim of completion can be verified from its execution record alone.
+date: 2026-08-07
+tags: [Agents, Evaluation, Research]
+stack: [Python, sqlglot, pandera]
+repo: https://github.com/dwivedi-ai/xo-levanto-exp1-data
+result: 22 sessions where the agent reported success and the maintainers' own tests disagreed.
+---
+
+## The problem
+
+A coding agent finishes a task and reports success. That report is the agent
+grading its own work. If you want to run agents at any scale you need a way to
+decide whether the work is actually done without reading every diff yourself.
+
+The question this study asks: can a decision engine tell, using only the
+environment's record of what happened, whether the work was finished? That
+means the commands run, the files touched and the diffs produced, not the
+agent's summary.
+
+## What it does
+
+It is a published dataset and procedure rather than a codebase: 117 recorded
+coding sessions across two studies, with every decision response and every piece
+of evidence archived.
+
+## How it works
+
+**Study 1** ran four accounting tasks against a purpose-built practice codebase
+of roughly four thousand lines, where the ground truth was known by
+construction.
+
+**Study 2** ran real bugs in two real repositories, `tobymao/sqlglot` and
+`unionai-oss/pandera`, and graded the results against the maintainers' own tests
+from the merged fixes. That is the important design choice: the ground truth is
+not mine, so it cannot be tuned to make the agent look good.
+
+The archive holds 1,082 decision responses and 1,478 evidence files, each kept
+in both full and tool-description-stripped form so the effect of tool metadata
+can be isolated. A `PROCEDURE.md` documents how the data was produced, and a
+manifest records a SHA-256 for every file.
+
+## What it found
+
+Study 1 never produced a false completion claim. Study 2 found **22 sessions
+where the agent reported success and the maintainers' tests disagreed**.
+
+Study 1 is kept in the repository even though it failed to surface the
+interesting failure mode, because a study that found nothing is part of the
+record.
+
+## Where it stands
+
+This is joint work between XO and Levanto, not a solo project.

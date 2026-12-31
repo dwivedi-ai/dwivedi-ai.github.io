@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import type { FocusStudyKind } from '@/data/focus';
+import convergence from '@/assets/home/convergence.png';
+import frames from '@/assets/home/frames.png';
+import orbits from '@/assets/home/orbits.png';
+import loft from '@/assets/home/loft.png';
+
+interface Props {
+  kind: FocusStudyKind;
+}
+const studies = { convergence, frames, orbits, loft };
+---
+
+<Image src={studies[Astro.props.kind]} class="focus-study" alt="" quality={95} />

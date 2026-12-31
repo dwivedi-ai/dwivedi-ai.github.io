@@ -1,0 +1,33 @@
+---
+listed: false
+title: Breakout
+description: A Breakout clone written in C with Raylib, built to spend some time closer to the machine.
+date: 2025-09-01
+tags: [Systems, Games]
+stack: [C, Raylib]
+repo: https://github.com/dwivedi-ai/breakout
+---
+
+## Why it exists
+
+Most of what I build sits high up the stack, where memory is somebody else's
+problem. This was deliberate practice in the other direction: a complete game,
+in C, with the loop and the allocations in view.
+
+## What it does
+
+Breakout, in full rather than as a demo: menus, sound, and gamepad support
+alongside keyboard.
+
+## How it works
+
+Raylib supplies the window, input and audio, which leaves the actual work of the
+project where I wanted it: the game loop, collision handling, state between
+screens, and managing the lifetime of everything by hand.
+
+## Where it stands
+
+Playable and complete. The repository is not in good shape: it is well over a
+hundred megabytes because the WAV assets are committed uncompressed, and a build
+directory is checked in alongside them. That wants fixing before anyone is asked
+to clone it.

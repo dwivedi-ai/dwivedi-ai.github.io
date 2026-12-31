@@ -1,0 +1,67 @@
+---
+import ProjectPreview from '@/components/archive/ProjectPreview.astro';
+import type { ProjectEntry } from '@/lib/projects';
+
+interface Props {
+  project: ProjectEntry;
+}
+const { project } = Astro.props;
+const { role, result, repo, live, stack } = project.data;
+---
+
+{(role || result) && (
+  <dl class="mt-5 grid grid-cols-details items-baseline gap-x-4 gap-y-2 text-body leading-prose text-[var(--ink-2)]">
+    {role && (
+      <>
+        <dt class="ui-type text-meta uppercase tracking-label text-[var(--muted)]">Role</dt>
+        <dd>{role}</dd>
+      </>
+    )}
+    {result && (
+      <>
+        <dt class="ui-type text-meta uppercase tracking-label text-[var(--muted)]">Result</dt>
+        <dd>{result}</dd>
+      </>
+    )}
+  </dl>
+)}
+
+<div class="project-links">
+  {(repo || live) && (
+    <p class="ui-type mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-ui">
+      {repo && (
+        <a href={repo} class="u-link hit" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      {live && (
+        <>
+          {repo && (
+            <span aria-hidden="true" class="text-[var(--faint)]">
+              ·
+            </span>
+          )}
+          <a href={live} class="u-link hit" target="_blank" rel="noopener noreferrer">
+            Live <span aria-hidden="true">↗</span>
+          </a>
+        </>
+      )}
+    </p>
+  )}
+
+  {stack.length > 0 && (
+    <p class="stack mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-caption text-[var(--accent)]">
+      {stack.map((s, i) => (
+        <>
+          {i > 0 && (
+            <span aria-hidden="true" class="text-[var(--faint)]">
+              ·
+            </span>
+          )}
+          <span>{s}</span>
+        </>
+      ))}
+    </p>
+  )}
+</div>
+<ProjectPreview project={project} />

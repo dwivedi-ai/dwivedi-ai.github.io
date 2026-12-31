@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { listAttributes } from '@/lib/list-attributes';
+import { monthYear } from '@/lib/dates';
+import { readingTimeFor } from '@/lib/reading-time';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  archive?: boolean;
+}
+const { post, archive = false } = Astro.props;
+const { title, description, date, tag } = post.data;
+const Heading = archive ? 'h2' : 'h3';
+---
+
+<li class="writing-row" {...(archive && listAttributes(title, date, [tag], [description]))}>
+  <div>
+    <p class="entry-meta">
+      <time datetime={date.toISOString()}>{monthYear.format(date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingTimeFor(post)}</span>
+      <span aria-hidden="true">·</span>
+      <span class="tag">{tag}</span>
+    </p>
+    <Heading class="item-title">
+      <a href={`/blog/${post.id}/`} class="entry-title">
+        {title}
+      </a>
+    </Heading>
+  </div>
+  <p class="entry-description">{description}</p>
+</li>

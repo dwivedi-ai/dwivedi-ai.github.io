@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectEntry } from '@/lib/projects';
+import { projectCharts } from '@/data/projectCharts';
+
+interface Props {
+  project: ProjectEntry;
+  card?: boolean;
+}
+const { project, card = false } = Astro.props;
+const { preview, previewAlt } = project.data;
+const chart = projectCharts[project.id];
+const max = chart && Math.max(...chart.rows.map(([, value]) => value));
+---
+
+{preview && (
+  <div class="project-preview">
+    <Image
+      src={preview}
+      alt={previewAlt ?? ''}
+      widths={[480, 760, 1100, 1600]}
+      sizes={card ? '(max-width: 680px) 90vw, 540px' : '(max-width: 1140px) 90vw, 1024px'}
+      quality={90}
+    />
+  </div>
+)}
+{!preview && chart && (
+  <figure class="project-preview chart">
+    <figcaption>{chart.title}</figcaption>
+    {chart.rows.map(([label, value]) => (
+      <div>
+        <span>{label}</span>
+        <span class="bar" aria-hidden="true">
+          <span style={{ width: (value / max) * 100 + '%' }} />
+        </span>
+        <span>
+          {value}
+          {chart.unit}
+        </span>
+      </div>
+    ))}
+  </figure>
+)}

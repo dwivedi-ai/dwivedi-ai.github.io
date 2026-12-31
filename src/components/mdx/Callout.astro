@@ -1,0 +1,17 @@
+---
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+---
+
+<aside class="my-7 border-l-2 border-[var(--accent)] bg-[var(--accent-weak)] py-4 pl-5 pr-4">
+  {title && (
+    <p class="ui-type mb-1 text-meta uppercase tracking-group" style="color: var(--accent)">
+      {title}
+    </p>
+  )}
+  <div class="text-base leading-copy text-[var(--ink-2)]">
+    <slot />
+  </div>
+</aside>

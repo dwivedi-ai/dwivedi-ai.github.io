@@ -1,0 +1,182 @@
+:root {
+  --font-serif: 'Instrument Serif', 'Tiro Devanagari Hindi', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-body: var(--font-sans);
+  --radius-pill: 999rem;
+  --site-width: min(72rem, calc(100% - clamp(2.5rem, 10vw, 9rem)));
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --font-ui: var(--font-sans);
+
+  --font-ui-mono: 'Geist Mono', var(--font-mono);
+
+  --paper: #fbfbf8;
+
+  --ink: #202420;
+  --ink-2: #303630;
+  --muted: #5f6066;
+  --faint: #919195;
+  --rule: #e4e4ed;
+  --rule-strong: #d7d7e3;
+  --link-rule: rgba(43, 44, 52, 0.32);
+  --accent: #35624e;
+  --accent-weak: rgba(53, 98, 78, 0.14);
+
+  --tertiary-ink: #456451;
+  --code-bg: #1f2025;
+  --code-fg: #e1e1f0;
+
+  --type-meta: 0.75rem;
+  --type-caption: 0.78rem;
+  --type-ui: 0.875rem;
+
+  --track-label: 0.1em;
+  --track-group: 0.18em;
+}
+
+@theme inline {
+  --text-meta: var(--type-meta);
+  --text-caption: var(--type-caption);
+  --text-ui: var(--type-ui);
+
+  --tracking-label: var(--track-label);
+  --tracking-group: var(--track-group);
+}
+
+:root {
+  color-scheme: light;
+  --surface: #f3f5f6;
+  --panel: #f7f8f8;
+  --current-blue: #245caa;
+
+  --nav-edge: rgb(44 61 86 / 0.16);
+  --nav-hover: rgb(60 91 137 / 0.08);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #050505;
+  --ink: #fff;
+  --ink-2: #fff;
+  --muted: #ccccce;
+  --faint: #8e98a8;
+  --rule: #272f3c;
+  --rule-strong: #455162;
+  --link-rule: rgb(200 216 240 / 0.55);
+  --accent: #b4ceec;
+  --accent-weak: rgb(119 168 244 / 0.2);
+  --tertiary-ink: #adceb9;
+  --surface: #0d0f11;
+  --panel: #0b0c0e;
+  --current-blue: #b7c8df;
+
+  --nav-edge: rgb(154 181 216 / 0.25);
+  --nav-hover: rgb(179 206 247 / 0.12);
+}
+
+@theme static {
+  --breakpoint-phone: 32.5rem;
+  --breakpoint-cards: 38.75rem;
+  --breakpoint-menu: 42.5rem;
+  --breakpoint-editorial: 47.5rem;
+}
+
+:root {
+  --caption-gap: 0.6em;
+  --cell-inset-x: 1.1em;
+  --cell-inset-y: 0.55em;
+  --divider-gap: 2.5em;
+  --figure-gap: 2em;
+  --focus-inset: 4px;
+  --focus-offset: 3px;
+  --focus-stroke: 2px;
+  --hairline: 1px;
+  --heading-after: 0.3em;
+  --heading-gap: 2.2em;
+  --icon-stroke: 1.35px;
+  --inline-inset-x: 0.4em;
+  --inline-inset-y: 0.15em;
+  --measure-deck: 34ch;
+  --measure-intro: 43ch;
+  --measure-reading: 43rem;
+  --measure-standfirst: 53ch;
+  --nav-blur: 9px;
+  --paragraph-gap: 1.25em;
+  --space-archive-start: clamp(3.5rem, 7vw, 5.875rem);
+  --space-card-gap: clamp(1rem, 2vw, 1.5rem);
+  --space-card-inset: clamp(1.25rem, 2.5vw, 2rem);
+  --space-columns: clamp(2rem, 5vw, 5rem);
+  --space-credits: clamp(1rem, 3.5vw, 3.5rem);
+  --space-gutter: clamp(2.5rem, 10vw, 8rem);
+  --space-hero-end: clamp(3rem, 5vw, 4rem);
+  --space-hero-rows: clamp(1.5rem, 3.1vw, 2.5rem);
+  --space-hero-start: clamp(3rem, 6.25vw, 5rem);
+  --space-logo-inset: clamp(1.45rem, 3vw, 2.6rem);
+  --space-nav-inset: clamp(0.25rem, 1.15vw, 0.5rem);
+  --space-reader-columns: clamp(2rem, 6vw, 5rem);
+  --space-reader-heading: clamp(1.5rem, 3.2vw, 2.5rem);
+  --space-reader-start: clamp(1.5rem, 4vw, 3.5rem);
+  --space-section: clamp(3.5rem, 7.2vw, 5.75rem);
+  --space-section-columns: clamp(2rem, 6vw, 6rem);
+  --subheading-gap: 1.8em;
+  --table-gap: 1.75em;
+  --target: 2.75rem;
+  --tracking-copy: -0.015em;
+  --tracking-number: 0.04em;
+  --tracking-subtle: -0.005em;
+  --tracking-title: -0.04em;
+  --tracking-reader: -0.03em;
+  --type-action: 0.9375rem;
+  --type-archive-title: clamp(5.4rem, 13vw, 10rem);
+  --type-body: 1.125rem;
+  --type-card-copy: clamp(1rem, 1.25vw, 1.1rem);
+  --type-card-title: clamp(1.4rem, 2.5vw, 2.05rem);
+  --type-code: 0.86em;
+  --type-deck: clamp(1.1rem, 2vw, 1.5rem);
+  --type-entry: clamp(1.5rem, 3vw, 2.15rem);
+  --type-featured-title: clamp(1.55rem, 2.45vw, 2.35rem);
+  --type-hero-copy: clamp(1rem, 1.2vw, 1.12rem);
+  --type-intro: clamp(1.06rem, 1.4vw, 1.2rem);
+  --type-mast-name: clamp(1.0625rem, 1.5vw, 1.25rem);
+  --type-name: min(16.6vw, 13.375rem);
+  --type-name-compact: min(33.3vw, 13rem);
+  --type-quote: clamp(2.2rem, 4vw, 3.25rem);
+  --type-reader-body: clamp(1.06rem, 1.5vw, 1.17rem);
+  --type-reader-deck: clamp(1.12rem, 2.5vw, 1.65rem);
+  --type-reader-heading: clamp(1.55rem, 2.8vw, 2.18rem);
+  --type-reader-title: clamp(3.2rem, 9vw, 6.625rem);
+  --type-role: clamp(1.6rem, 3.85vw, 3rem);
+  --type-role-compact: clamp(1.18rem, 5.55vw, 2rem);
+  --type-section: clamp(3rem, 7vw, 5.4rem);
+  --type-section-mobile: min(12vw, var(--type-section));
+  --type-chart: clamp(0.69rem, 2.65cqw, 1rem);
+  --type-signature: clamp(1.25rem, 2vw, 1.8rem);
+  --type-table: 0.95em;
+  --type-tick: 0.625rem;
+  --underline-offset: 0.2em;
+  --viewport-height: 100vh;
+  --label-width: --spacing(18);
+  --width-archive: 72rem;
+  --width-menu: min(13rem, 90vw);
+  --height-picker: min(45vh, 20rem);
+  --width-reader: 64rem;
+}
+
+@theme inline {
+  --text-body: var(--type-body);
+  --leading-copy: 1.7;
+  --leading-prose: 1.75;
+  --container-reading: var(--measure-reading);
+  --spacing-contents: 68vh;
+  --spacing-label: var(--label-width);
+}
+
+@utility grid-cols-details {
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
+}
+
+:root {
+  --logo-small: 1.1875rem;
+  --logo-medium: 1.3125rem;
+  --logo-standard: 1.375rem;
+  --logo-large: 1.4375rem;
+}

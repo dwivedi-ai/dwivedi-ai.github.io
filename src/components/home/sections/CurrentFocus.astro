@@ -1,0 +1,14 @@
+---
+import FocusStudy from '@/components/home/FocusStudy.astro';
+import { focus } from '@/data/focus';
+---
+
+<ul class="focus-grid" role="list">
+  {focus.map(({ term, gloss, study }) => (
+    <li class="focus-item">
+      <FocusStudy kind={study} />
+      <h3 class="rich" set:html={term} />
+      <p class="rich" set:html={gloss} />
+    </li>
+  ))}
+</ul>

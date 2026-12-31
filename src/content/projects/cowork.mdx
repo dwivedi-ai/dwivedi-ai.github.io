@@ -1,0 +1,44 @@
+---
+listed: false
+title: Cowork
+description: A folder template that boots a coding agent with a defined memory architecture instead of a cold start.
+date: 2026-05-06
+tags: [Agents, Systems]
+stack: [Markdown, AGENTS.md]
+repo: https://github.com/dwivedi-ai/ultimate-work
+---
+
+## The problem
+
+An agent starts every session knowing nothing about the project it is working
+in. The usual fix is a long instructions file, which grows until it crowds out
+the work. What is missing is not more instruction but a *structure* for what the
+agent should remember, where it should put it, and what it should reread.
+
+## What it does
+
+It is a folder you copy into a project. An `AGENTS.md`-aware agent then boots
+with a defined memory architecture rather than a blank slate.
+
+## How it works
+
+The layout separates what is committed from what is not. At the top level sit
+the contract files the whole team shares: `AGENTS.md`, `OBJECTIVES.md`,
+`WORKSPACE.md`, and subagent definitions. Alongside them, uncommitted, sits
+`.xo/` holding the agent's own sessions, artefacts and memory.
+
+Four ideas do the work:
+
+- **A stable prefix.** The contract files are inlined every session and change
+  rarely, so they stay cache-warm instead of being re-read at cost.
+- **Heavy reads go through subagents.** Anything bulky is read in a subagent and
+  returns a conclusion, keeping the main context clean.
+- **Memory is split three ways.** Semantic, episodic and procedural, each with
+  its own write discipline, so notes do not turn into one undifferentiated log.
+- **Sessions are append-only**, on a compression policy that is dumb on purpose:
+  predictable beats clever when you are going to rely on it.
+
+## Where it stands
+
+Sixteen kilobytes of Markdown. It is a design, argued and written down, not a
+system. The README credits its influences rather than claiming novelty.
