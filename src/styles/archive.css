@@ -39,16 +39,8 @@
 .archive-picker summary::-webkit-details-marker {
   display: none;
 }
-.archive-picker summary::after {
-  content: '';
-  width: --spacing(1.5);
-  height: --spacing(1.5);
-  border: solid var(--muted);
-  border-width: 0 var(--hairline) var(--hairline) 0;
-  transform: rotate(45deg);
-}
-.archive-picker details[open] summary::after {
-  transform: rotate(225deg);
+.archive-picker details[open] summary .ui-icon {
+  transform: rotate(180deg);
 }
 .picker-options {
   position: absolute;
@@ -109,7 +101,7 @@
   border-color: var(--muted);
   background: var(--nav-hover);
 }
-.archive-picker summary::after {
+.archive-picker summary .ui-icon {
   transition: transform 160ms ease;
 }
 .picker-options button {
@@ -194,14 +186,18 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
 }
+.writing-row .entry-title::before {
+  inset-block: --spacing(2);
+  inset-inline: calc(-1 * var(--space-row-inset));
+}
 .writing-row .item-title {
   font-size: var(--type-card-title);
   margin-top: --spacing(2);
 }
-.writing-row .entry-title::after {
+.writing-row .entry-title .ui-icon {
   position: absolute;
   right: 0;
-  top: calc(50% - --spacing(3));
+  top: calc(50% - var(--icon-size) / 2);
 }
 .writing-row .entry-description {
   padding-right: --spacing(12);
@@ -324,10 +320,11 @@
   .archive-opening {
     padding-bottom: --spacing(5);
   }
+  .writing-row .entry-meta,
   .writing-row .item-title {
     padding-right: --spacing(8);
   }
-  .writing-row .entry-title::after {
+  .writing-row .entry-title .ui-icon {
     top: --spacing(7);
   }
   .writing-row .entry-description {

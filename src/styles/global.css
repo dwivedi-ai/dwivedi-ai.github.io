@@ -18,9 +18,9 @@
 
 @font-face {
   font-family: 'Six Caps';
-  src: url('/fonts/six-caps/latin.woff2') format('woff2');
+  src: url('../assets/fonts/SixCaps.woff2?inline') format('woff2');
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {

@@ -1,4 +1,4 @@
-export type Note = {
+type Note = {
   text: string;
   date: string;
 };

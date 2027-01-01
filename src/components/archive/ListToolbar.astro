@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/site/Icon.astro';
 import ArchivePicker from '@/components/archive/ArchivePicker.astro';
 
 interface Props {
@@ -12,17 +13,10 @@ const { tags, label, noun } = Astro.props;
 
 <div id="controls" data-list-filter={noun} hidden class="mt-10">
   <div class="relative">
-    <svg
-      class="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-[var(--faint)]"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.4"
-      aria-hidden="true"
-    >
-      <circle cx="7" cy="7" r="4.6" />
-      <path d="M10.4 10.4 14 14" stroke-linecap="round" />
-    </svg>
+    <Icon
+      name="search"
+      class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+    />
     <input
       id="q"
       type="search"

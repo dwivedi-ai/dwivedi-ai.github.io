@@ -12,11 +12,9 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
 {toc.length > 0 && (
   <aside class="contents-panel lg:w-48 lg:shrink-0 xl:w-56" aria-label="Post contents">
-    <div class="site-rail sticky top-0 flex h-screen flex-col justify-center py-10">
-      <span class="ui-type block text-meta uppercase tracking-label text-[var(--muted)]">
-        Contents
-      </span>
-      <nav class="mt-8 max-h-contents overflow-y-auto">
+    <div class="site-rail sticky top-8 py-1">
+      <span class="text-meta uppercase tracking-label">Contents</span>
+      <nav class="mt-4 max-h-contents overflow-y-auto">
         <ul class="list-none">
           {toc.map((h, i) => (
             <li>

@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/site/Icon.astro';
 import type { CollectionEntry } from 'astro:content';
 import { pageHref } from '@/lib/posts';
 import PostRow from '@/components/archive/PostRow.astro';
@@ -39,10 +40,12 @@ const { posts, tags, page, pages } = Astro.props;
     >
       {page > 1 ? (
         <a href={pageHref(page - 1)} class="u-link hit">
-          ← Newer
+          <Icon name="left" /> Newer
         </a>
       ) : (
-        <span class="text-[var(--faint)]">← Newer</span>
+        <span class="text-[var(--faint)]">
+          <Icon name="left" /> Newer
+        </span>
       )}
 
       <span class="text-meta uppercase tracking-label text-[var(--muted)]">
@@ -51,10 +54,12 @@ const { posts, tags, page, pages } = Astro.props;
 
       {page < pages ? (
         <a href={pageHref(page + 1)} class="u-link hit">
-          Older →
+          Older <Icon name="right" />
         </a>
       ) : (
-        <span class="text-[var(--faint)]">Older →</span>
+        <span class="text-[var(--faint)]">
+          Older <Icon name="right" />
+        </span>
       )}
     </nav>
   )}

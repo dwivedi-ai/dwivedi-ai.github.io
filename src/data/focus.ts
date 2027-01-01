@@ -1,6 +1,6 @@
 export type FocusStudyKind = 'convergence' | 'frames' | 'orbits' | 'loft';
 
-export type FocusItem = {
+type FocusItem = {
   study: FocusStudyKind;
   term: string;
   gloss: string;

@@ -1,6 +1,6 @@
 import { identity } from './identity';
 
-export type ContactLink = {
+type ContactLink = {
   label: string;
   value: string;
   href: string;

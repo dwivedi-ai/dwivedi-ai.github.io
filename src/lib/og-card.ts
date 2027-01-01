@@ -33,7 +33,7 @@ function element(type: 'div', style: CSSProperties, children?: ReactNode) {
   return createElement(type, { style }, children);
 }
 
-export type CardInput = {
+type CardInput = {
   eyebrow: string;
   title: string;
   footerLeft?: string;

@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/site/Icon.astro';
 import { identity } from '@/data/identity';
 
 const onHome = Astro.url.pathname === '/';
@@ -14,23 +15,16 @@ const Signature = onHome ? 'span' : 'a';
     <img src="/logos/india.svg" alt="Indian flag" width="42" height="28" />
     <span class="footer-credit">
       <small>
-        © {new Date().getFullYear()} {identity.name}
+        © <time class="copyright-year">{new Date().getFullYear()}</time> {identity.name}
       </small>
     </span>
   </Signature>
   <a class="footer-return" href="#top">
     Back to top
-    <svg
-      viewBox="0 0 16 16"
-      class="size-4"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.35"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M8 13V3m-4.5 4.5L8 3l4.5 4.5" />
-    </svg>
+    <Icon name="up" />
   </a>
 </footer>
+<script>
+  const year = document.querySelector('.copyright-year');
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>

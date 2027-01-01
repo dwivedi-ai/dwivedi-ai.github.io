@@ -29,7 +29,7 @@ const ogImageUrl = new URL(ogImage, base).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
 
     <script is:inline>
@@ -55,7 +55,7 @@ const ogImageUrl = new URL(ogImage, base).href;
         }
         readPreference();
         apply();
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('site-header-ready', () => {
           apply();
           document.querySelector('.theme-switch')?.addEventListener('click', () => {
             preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -97,8 +97,13 @@ const ogImageUrl = new URL(ogImage, base).href;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/dm-sans/latin-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link
       rel="alternate"
       type="application/rss+xml"

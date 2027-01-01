@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/site/Icon.astro';
 import { contact } from '@/data/contact';
 ---
 
@@ -19,7 +20,7 @@ import { contact } from '@/data/contact';
             {c.label}
           </span>
           <span>{c.value}</span>
-          <span aria-hidden="true">↗</span>
+          <Icon name="diagonal" />
         </a>
       </li>
     ))}

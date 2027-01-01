@@ -106,7 +106,9 @@ title: z.string()                    // required
 description: z.string()              // required — used on home, /blog, and in RSS
 date: z.coerce.date()                // YYYY-MM-DD
 tag: z.string().default('Essay')     // normalised to UPPERCASE by a .transform()
-                                     // in use: REFLECTION, PERSONAL
+cover: image().optional()
+italicEnding: z.string().optional()
+showDescription: z.boolean().default(true)
 readingTime: z.string().optional()   // OVERRIDE only — normally computed
 featured: z.boolean().default(false) // true → eligible for the home Writing section
 draft: z.boolean().default(false)    // true → hidden from all three surfaces
@@ -118,10 +120,9 @@ schema to make a post pass.
 
 ### Archived posts
 
-Six posts were taken off the site on 2026-09-30 and moved to `archive/blog/`
-(outside `src/content/`, so nothing builds them). To restore one,
-move its `.mdx` back into `src/content/blog/`; `archive/README.md` has the
-details.
+The optional `archive/` directory is local and ignored by Git. To restore a
+post, copy its source to `src/content/blog/` and restore any referenced
+illustrations under `src/assets/blog/`.
 
 ### Adding a post
 
@@ -154,11 +155,10 @@ keeps these clear of `/blog/[...slug]`, which owns everything directly under
 Tags are UPPERCASE at the schema level, so `ml` and `ML` can never appear as two
 categories.
 
-`blog/index.astro` renders every post server-side, then a client script hides and
-reorders the list items already on the page. There is **no search index and no
-client-side rendering** — a crawler and a JS-less visitor both get the full list.
+Each archive page renders its own rows as HTML. The toolbar filters and sorts
+those rows in the browser.
 
-- Each `<li>` carries `data-tag`, `data-date` (epoch ms), `data-title`
+- Each `<li>` carries `data-tags` (JSON), `data-date` (epoch ms), `data-title`
   (lowercased) and `data-text` (title + description + tag, lowercased).
 - Search matches `data-text`, so it covers title, description and tag — **not
   post body text**, which would need a generated index.
@@ -176,17 +176,11 @@ client-side rendering** — a crawler and a JS-less visitor both get the full li
 `[...slug].astro`) and passes it to `PostRail`. The rail lists `depth === 2`
 headings only, using the ids the markdown pipeline already generates.
 
-**Two posts have no headings at all** (`a-near-death-experience`,
-`epiphany-of-curiosity`). `PostRail` renders **nothing** in that case, so the
-layout's `lg:justify-center` centres the article on the page. This reverses an
-earlier rule (keep an empty, `aria-hidden` aside so every post's text lands in
-the same place): with no contents to show, the empty column just made those
-posts look pushed to the right. The same applies to project pages, which use
-`PostRail` too — every project currently has headings, so all of them keep a
-rail.
+When there are no second-level headings, `PostRail` omits the aside and
+`.reader-body` centers the text. Articles and projects use the same layout.
 
-The top nav and the footer of a post carry the **same two links in the same
-order** ("← Writing", "Home"), styled identically. Keep them matched.
+`ReaderNav` appears above and below the content. Both instances link to
+Home followed by Writing or Projects.
 
 ### Images in posts
 
@@ -228,8 +222,9 @@ import diagram from '../../assets/blog/diagram.svg';
 </figure>
 ```
 
-A cover image in *frontmatter* would need the `image()` helper in the collection
-schema rather than a plain string — no post uses one yet.
+The collection schema validates `cover` and project `preview` paths with
+`image()`. The build hook in `src/lib/prune-images.mjs` removes unreferenced
+originals from the generated assets when a WebP variant exists.
 
 ### What posts can contain
 
@@ -242,9 +237,7 @@ schema rather than a plain string — no post uses one yet.
 | Components | `import Callout from '@/components/mdx/Callout.astro';` | zero JS unless the component is a React island |
 
 Write real `alt` text — describe what the image shows and why it is there.
-Decorative-only images use `alt=""` plus a visible label instead. (The
-best worked example, the attention-matrix figure in `how-transformers-work.mdx`,
-now lives in `archive/blog/` — see *Archived posts* above.)
+Decorative-only images use `alt=""` plus a visible label instead.
 
 ---
 
@@ -252,7 +245,7 @@ now lives in `archive/blog/` — see *Archived posts* above.)
 
 Render all content and links as static HTML. React is available for opt-in islands inside MDX. The archive toolbar enhances server-rendered rows and starts hidden. `src/scripts/rail.ts` enhances the article contents links with focus management and scroll tracking.
 
-Mermaid fences are transformed before syntax highlighting. `ReaderLayout` imports Mermaid only when the rendered document contains a diagram. Keep the whitespace and visibility rules for Mermaid figures in `reader.css`. KaTeX markup is rendered at build time and its CSS is included on reading pages.
+Mermaid fences are transformed before syntax highlighting. `ReaderLayout` imports Mermaid only when the rendered document contains a diagram. Keep the whitespace and visibility rules for Mermaid figures in `reader.css`. KaTeX markup is rendered at build time and only entries with math nodes link the KaTeX stylesheet.
 
 ## 7. Styling
 
@@ -313,7 +306,7 @@ These are upheld throughout; preserve them in any change.
 - `dist/` and `.astro/` are gitignored build artifacts. Never hand-edit them.
   `.astro/` holds generated content types — if `astro:content` types look stale,
   `npm run check` regenerates them.
-- Fonts are served locally from `public/fonts/` through `global.css`. The OG renderer uses static fonts in `src/assets/fonts/`.
+- Global CSS embeds Six Caps from `src/assets/fonts/` and loads the other local fonts from `public/fonts/`. The OG renderer uses static fonts in `src/assets/fonts/`.
 - `src/env.d.ts` is a one-line Astro client reference. Leave it.
 - The dev server default is port 4321.
 

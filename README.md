@@ -11,7 +11,8 @@ while blog posts are type-safe Markdown/MDX.
   theme is loaded through `src/styles/global.css`.
 - **MDX** — posts are prose plus optional inline components.
 - **React** (`@astrojs/react`) — available for interactive islands inside MDX.
-  The site itself renders no framework JS.
+  Social preview generation also uses React at build time. Current pages ship no React runtime.
+- **Math and diagrams** — KaTeX styles load on pages containing math. Mermaid loads when a page contains a diagram.
 
 ## Getting started
 
@@ -106,6 +107,8 @@ import Callout from '@/components/mdx/Callout.astro';
 
 #### Images
 
+The build removes unreferenced originals from `dist/_astro/` when a matching optimized WebP exists. Source images stay in the repository.
+
 Put them in `src/assets/blog/` — **not** `public/` — and reference them
 relatively. Astro then optimises them at build: webp conversion, `width`/
 `height` so the page cannot shift as they load, and cache-forever filenames.
@@ -138,12 +141,12 @@ the newest entries. Astro validates frontmatter in `src/content.config.ts`.
 
 - The site serves its fonts locally. Six Caps sets the homepage and archive
   headings, Instrument Serif sets reader titles, and DM Sans sets the body copy.
-- The homepage opens with a short research profile and wave illustration,
+- The homepage opens with a short research profile and animated vortex field,
   followed by selected projects drawn from the projects collection.
 - **Accessibility:** semantic landmarks, one `<h1>` per page, visible focus
   rings, a keyboard-navigable contents rail, active state signalled by tick
   length *and* colour (never colour alone), and full `prefers-reduced-motion`
-  support (the marquee stops; smooth scroll becomes instant).
+  support (the field and marquee stop and scrolling becomes instant).
 
 ## Deploying
 

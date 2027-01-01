@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/site/Icon.astro';
 interface Props {
   id: string;
   label: string;
@@ -15,6 +16,7 @@ const { id, label, options } = Astro.props;
   <details>
     <summary aria-labelledby={`${id}-label ${id}-value`}>
       <span id={`${id}-value`}>{options[0].label}</span>
+      <Icon name="down" />
     </summary>
     <div class="picker-options" role="group" aria-labelledby={`${id}-label`}>
       {options.map((option, index) => (

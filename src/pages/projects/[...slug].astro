@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { title, description, date, tags } = project.data;
-const { Content, headings } = await render(project);
+const { Content, headings, remarkPluginFrontmatter } = await render(project);
 ---
 
 <ReaderLayout
@@ -24,6 +24,7 @@ const { Content, headings } = await render(project);
   tags={tags}
   ogImage={`/og/project-${project.id}.png`}
   headings={headings}
+  hasMath={remarkPluginFrontmatter.hasMath}
 >
   <ProjectDetails slot="details" project={project} />
   <Content />

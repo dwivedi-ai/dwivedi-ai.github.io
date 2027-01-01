@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/site/Icon.astro';
 import ProjectPreview from '@/components/archive/ProjectPreview.astro';
 import type { ProjectEntry } from '@/lib/projects';
 
@@ -31,7 +32,7 @@ const { role, result, repo, live, stack } = project.data;
     <p class="ui-type mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-ui">
       {repo && (
         <a href={repo} class="u-link hit" target="_blank" rel="noopener noreferrer">
-          GitHub <span aria-hidden="true">↗</span>
+          GitHub <Icon name="diagonal" />
         </a>
       )}
       {live && (
@@ -42,7 +43,7 @@ const { role, result, repo, live, stack } = project.data;
             </span>
           )}
           <a href={live} class="u-link hit" target="_blank" rel="noopener noreferrer">
-            Live <span aria-hidden="true">↗</span>
+            Live <Icon name="diagonal" />
           </a>
         </>
       )}

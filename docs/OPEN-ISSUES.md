@@ -124,8 +124,7 @@ load — the same defect class that made the marquee jump.
 The authoring convention is documented in `AGENTS.md` §5 (*Images in posts*):
 relative paths into `src/assets/blog/`, plain markdown for incidental images,
 the `<Image>` component with `widths` for photos, and imported SVGs for
-diagrams. `public/` now holds only the favicon and the marquee logos, which are
-deliberately unprocessed.
+diagrams. Astro copies the favicon, logos, and local fonts in `public/` directly to the build.
 
 ---
 

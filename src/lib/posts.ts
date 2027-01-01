@@ -7,7 +7,7 @@ export async function getPublishedPosts() {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export const MAX_FEATURED = 3;
+const MAX_FEATURED = 3;
 
 export async function getFeaturedPosts() {
   const posts = await getPublishedPosts();

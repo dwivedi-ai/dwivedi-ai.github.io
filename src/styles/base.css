@@ -137,19 +137,25 @@ body {
   background-color: color-mix(in srgb, var(--current-blue) 9%, transparent);
   transition-duration: 0s;
 }
-.entry-title::after {
-  content: '↗';
+.ui-icon {
+  display: inline-block;
   flex: none;
-  font: 400 var(--text-2xl)/1 var(--font-body);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  vertical-align: middle;
+  stroke-width: var(--icon-stroke);
+}
+.entry-title .ui-icon {
+  font-size: var(--text-base);
   color: var(--current-blue);
   transition: transform 160ms ease;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .entry-title:is(:hover, :focus-visible)::after,
-  .contact-link:hover span:last-child {
+  .entry-title:is(:hover, :focus-visible) .ui-icon,
+  .contact-link:hover .ui-icon {
     transform: translate(--spacing(0.5), calc(-1 * --spacing(0.5)));
   }
-  .archive-link:hover span {
+  .archive-link:hover .ui-icon {
     transform: translateX(--spacing(1));
   }
 }
@@ -307,12 +313,6 @@ a.mast-name {
   }
 }
 .theme-disc {
-  display: block;
-  width: --spacing(4.5);
-  aspect-ratio: 1;
-  border: var(--icon-stroke) solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
   transform: rotate(-35deg);
   transition: transform 280ms cubic-bezier(0.22, 0.68, 0.28, 1);
 }
@@ -348,11 +348,12 @@ a.mast-name {
   border-radius: var(--radius-pill);
   cursor: pointer;
 }
-.sections-trigger span {
-  display: inline-block;
-  margin-left: --spacing(1.5);
+.sections-trigger:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: --spacing(2);
 }
-.sections-trigger[aria-expanded='true'] span {
+.sections-trigger[aria-expanded='true'] .ui-icon {
   transform: rotate(180deg);
 }
 @media (max-width: theme(--breakpoint-menu)) {
@@ -416,9 +417,6 @@ a.mast-name {
     background-color 160ms ease,
     color 160ms ease;
 }
-.sections-trigger span {
-  transition: transform 160ms ease;
-}
 .nav-lens .sections-trigger[aria-expanded='true'] {
   background-color: var(--nav-hover);
 }
@@ -454,7 +452,8 @@ a.mast-name {
   transition: color 160ms ease;
 }
 .social-links svg {
-  width: --spacing(5.5);
+  width: var(--icon-size);
+  stroke-width: var(--icon-stroke);
 }
 .social-links a:is(:hover, :focus-visible) {
   color: var(--current-blue);

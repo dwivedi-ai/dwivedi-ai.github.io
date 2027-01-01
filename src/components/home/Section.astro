@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/site/Icon.astro';
 interface Props {
   id: string;
   heading: string;
@@ -14,7 +15,7 @@ const { id, heading, intro, archive } = Astro.props;
     {intro && <p class="section-intro">{intro}</p>}
     {archive && (
       <a class="archive-link" href={archive.href}>
-        {archive.label} <span aria-hidden="true">→</span>
+        {archive.label} <Icon name="right" />
       </a>
     )}
   </div>

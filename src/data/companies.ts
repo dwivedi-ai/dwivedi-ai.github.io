@@ -1,4 +1,4 @@
-export type Company = {
+type Company = {
   name: string;
   logo?: string;
   markSize?: 'mark-small' | 'mark-medium' | 'mark-standard' | 'mark-large';

@@ -11,7 +11,7 @@
   flex: 0 0 --spacing(5.5);
   transform-origin: left;
   transform: scaleX(0.36);
-  margin-right: --spacing(3);
+  margin-right: --spacing(1.5);
   background: var(--rule-strong);
   transition:
     transform 180ms ease,
@@ -19,11 +19,11 @@
 }
 
 .railitem .num {
-  font-family: var(--font-ui);
+  font-family: var(--font-ui-mono);
   font-size: var(--type-tick);
   letter-spacing: var(--tracking-number);
   margin-right: --spacing(2.5);
-  color: var(--faint);
+  color: var(--current-blue);
   font-variant-numeric: tabular-nums;
   transition: color 0.2s ease;
 }
@@ -66,8 +66,8 @@
 
 .prose {
   color: var(--ink-2);
-  font-size: var(--type-body);
-  line-height: 1.8;
+  font-size: var(--type-reader-body);
+  line-height: 1.78;
 }
 
 .prose p,
@@ -80,20 +80,16 @@
 }
 
 .prose h2 {
-  font-family: var(--font-sans);
   font-size: var(--type-reader-heading);
   font-weight: 550;
   line-height: 1.25;
-  letter-spacing: var(--tracking-subtle);
   color: var(--ink);
   margin: var(--heading-gap) 0 var(--inline-inset-x);
 }
 .prose h3 {
-  font-family: var(--font-sans);
   font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1.35;
-  letter-spacing: var(--tracking-subtle);
   color: var(--ink);
   margin: var(--subheading-gap) 0 var(--heading-after);
 }
@@ -146,7 +142,7 @@
   padding: --spacing(4.5) --spacing(5);
   border-radius: var(--radius-md);
   overflow-x: auto;
-  max-width: none;
+  max-width: 100%;
 }
 .prose pre code {
   background: none;
@@ -235,10 +231,9 @@
 .reader-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: --spacing(4);
-  font: 500 var(--type-action)/1.45 var(--font-body);
-  letter-spacing: var(--tracking-copy);
+  gap: --spacing(2);
+  font: 500 var(--type-ui)/1.5 var(--font-ui);
+  color: var(--faint);
 }
 .reader-nav a {
   display: inline-flex;
@@ -247,16 +242,20 @@
   min-height: var(--target);
 }
 .reader-nav a:first-child {
-  color: var(--current-blue);
+  color: var(--muted);
 }
 .reader-nav a:is(:hover, :focus-visible, :active) {
   color: var(--current-blue);
 }
 .reader-page article > .reader-nav:first-child {
-  margin-top: var(--space-reader-start);
+  margin-top: calc(var(--space-reader-start) / 2);
+  border-bottom: var(--hairline) solid var(--rule);
 }
 .reader-opening {
   margin: var(--space-reader-heading) 0 0;
+}
+.reader-opening .entry-meta {
+  column-gap: --spacing(1.5);
 }
 .reader-opening h1 {
   font: 400 var(--type-reader-title)/1.07 var(--font-serif);
@@ -280,23 +279,9 @@
 .reader-body .prose {
   width: min(100%, var(--measure-reading));
   min-width: 0;
-  font-size: var(--type-reader-body);
-  line-height: 1.78;
 }
 .reader-body .prose > :first-child {
   margin-top: 0;
-}
-.reader-body .site-rail {
-  height: auto;
-  top: --spacing(8);
-  padding-block: --spacing(1);
-}
-.reader-body .site-rail nav {
-  margin-top: --spacing(4);
-}
-.reader-body .prose pre {
-  max-width: 100%;
-  overflow-x: auto;
 }
 
 .prose :is(h2, h3, h4, h5, h6) {
@@ -353,9 +338,6 @@
   filter: invert(1) hue-rotate(180deg);
   mix-blend-mode: multiply;
 }
-.site-rail .num {
-  color: var(--current-blue);
-}
 .reader-nav:last-child {
   border-top: var(--hairline) solid var(--rule);
   padding-top: --spacing(4);
@@ -372,12 +354,6 @@
   height: var(--hairline);
   background: var(--rule);
   flex: 1;
-}
-.site-rail .num {
-  font-family: var(--font-ui-mono);
-}
-.site-rail .tick {
-  margin-right: --spacing(1.5);
 }
 .project-links {
   display: flex;

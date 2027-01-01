@@ -1,0 +1,15 @@
+---
+import poster from '@/assets/home/vortex.webp';
+---
+
+<button class="vortex" type="button" disabled aria-label="Pause vortex animation">
+  <img src={poster.src} width={poster.width} height={poster.height} alt="" />
+  <canvas aria-hidden="true"></canvas>
+</button>
+
+<script>
+  import { animateField } from '@/scripts/vortex';
+
+  const field = document.querySelector<HTMLButtonElement>('.vortex');
+  if (field) animateField(field);
+</script>

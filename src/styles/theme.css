@@ -75,7 +75,6 @@
 
 @theme static {
   --breakpoint-phone: 32.5rem;
-  --breakpoint-cards: 38.75rem;
   --breakpoint-menu: 42.5rem;
   --breakpoint-editorial: 47.5rem;
 }
@@ -92,7 +91,8 @@
   --hairline: 1px;
   --heading-after: 0.3em;
   --heading-gap: 2.2em;
-  --icon-stroke: 1.35px;
+  --icon-size: 1.25em;
+  --icon-stroke: 2;
   --inline-inset-x: 0.4em;
   --inline-inset-y: 0.15em;
   --measure-deck: 34ch;
@@ -115,6 +115,7 @@
   --space-reader-columns: clamp(2rem, 6vw, 5rem);
   --space-reader-heading: clamp(1.5rem, 3.2vw, 2.5rem);
   --space-reader-start: clamp(1.5rem, 4vw, 3.5rem);
+  --space-row-inset: min(3vw, 1.25rem);
   --space-section: clamp(3.5rem, 7.2vw, 5.75rem);
   --space-section-columns: clamp(2rem, 6vw, 6rem);
   --subheading-gap: 1.8em;

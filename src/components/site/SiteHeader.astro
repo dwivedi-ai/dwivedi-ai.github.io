@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/site/Icon.astro';
 import SocialLinks from '@/components/site/SocialLinks.astro';
 import { identity } from '@/data/identity';
 const path = Astro.url.pathname;
@@ -25,7 +26,7 @@ const links = [
       aria-controls="section-links"
       hidden
     >
-      Menu <span aria-hidden="true">⌄</span>
+      Menu <Icon name="down" />
     </button>
     <nav id="section-links" class="glass-sections" aria-label="Main navigation">
       {links.map((link) => (
@@ -40,45 +41,48 @@ const links = [
       ))}
     </nav>
     <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
-      <span class="theme-disc" aria-hidden="true"></span>
+      <Icon name="theme" class="theme-disc" />
     </button>
   </div>
 </header>
-<script>
-  const lens = document.querySelector<HTMLElement>('.nav-lens')!;
-  const trigger = lens.querySelector<HTMLButtonElement>('.sections-trigger')!;
-  const menuWidth = getComputedStyle(document.documentElement)
-    .getPropertyValue('--breakpoint-menu')
-    .trim();
-  const narrow = matchMedia(`(max-width: ${menuWidth})`);
-  function closeSections() {
-    lens.removeAttribute('data-expanded');
-    trigger.setAttribute('aria-expanded', 'false');
-  }
-  function syncMenu() {
-    closeSections();
-    trigger.hidden = !narrow.matches;
-  }
-  syncMenu();
-  narrow.addEventListener('change', syncMenu);
-  trigger.addEventListener('click', () => {
-    trigger.setAttribute('aria-expanded', String(lens.toggleAttribute('data-expanded')));
-  });
-  document.addEventListener('click', (event) => {
-    const target = event.target;
-    if (target instanceof Element && !trigger.contains(target)) closeSections();
-  });
-  document.addEventListener('focusin', (event) => {
-    if (
-      event.target instanceof Element &&
-      !event.target.closest('.sections-trigger, .glass-sections')
-    )
-      closeSections();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && lens.hasAttribute('data-expanded')) {
-      closeSections();
-      trigger.focus();
+<script is:inline>
+  document.dispatchEvent(new Event('site-header-ready'));
+  (() => {
+    const lens = document.querySelector('.nav-lens');
+    const trigger = lens.querySelector('.sections-trigger');
+    const menuWidth = getComputedStyle(document.documentElement)
+      .getPropertyValue('--breakpoint-menu')
+      .trim();
+    const narrow = matchMedia(`(max-width: ${menuWidth})`);
+    function closeSections() {
+      lens.removeAttribute('data-expanded');
+      trigger.setAttribute('aria-expanded', 'false');
     }
-  });
+    function syncMenu() {
+      closeSections();
+      trigger.hidden = !narrow.matches;
+    }
+    syncMenu();
+    narrow.addEventListener('change', syncMenu);
+    trigger.addEventListener('click', () => {
+      trigger.setAttribute('aria-expanded', String(lens.toggleAttribute('data-expanded')));
+    });
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && !trigger.contains(target)) closeSections();
+    });
+    document.addEventListener('focusin', (event) => {
+      if (
+        event.target instanceof Element &&
+        !event.target.closest('.sections-trigger, .glass-sections')
+      )
+        closeSections();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lens.hasAttribute('data-expanded')) {
+        closeSections();
+        trigger.focus();
+      }
+    });
+  })();
 </script>

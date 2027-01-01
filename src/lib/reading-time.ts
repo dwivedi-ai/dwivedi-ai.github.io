@@ -7,18 +7,7 @@ const SECONDS_PER_IMAGE = 10;
 const SECONDS_PER_MATH_BLOCK = 15;
 const SECONDS_PER_MATH_INLINE = 3;
 
-export type Composition = {
-  words: number;
-  codeLines: number;
-  diagrams: number;
-  images: number;
-  mathBlocks: number;
-  mathInline: number;
-  seconds: number;
-  minutes: number;
-};
-
-export function analyse(body: string): Composition {
+function readingMinutes(body: string): number {
   // 1. Fenced blocks. Mermaid fences are diagrams, everything else is code.
   const fences = [...body.matchAll(/```(\w*)\n([\s\S]*?)```/g)];
   const diagrams = fences.filter((f) => f[1] === 'mermaid').length;
@@ -53,21 +42,12 @@ export function analyse(body: string): Composition {
     mathBlocks * SECONDS_PER_MATH_BLOCK +
     mathInline * SECONDS_PER_MATH_INLINE;
 
-  return {
-    words,
-    codeLines,
-    diagrams,
-    images,
-    mathBlocks,
-    mathInline,
-    seconds,
-    minutes: Math.max(1, Math.round(seconds / 60)),
-  };
+  return Math.max(1, Math.round(seconds / 60));
 }
 
 export function readingTimeFor(post: CollectionEntry<'blog'>): string {
   const override = post.data.readingTime?.trim();
   if (override) return override;
 
-  return `${analyse(post.body ?? '').minutes} min`;
+  return `${readingMinutes(post.body ?? '')} min`;
 }

@@ -5,7 +5,9 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
+import { visit } from 'unist-util-visit';
 import rehypeKatex from 'rehype-katex';
+import { pruneImages } from './src/lib/prune-images.mjs';
 import { remarkMermaid } from './src/lib/remark-mermaid.mjs';
 
 const SITE_URL =
@@ -22,7 +24,16 @@ export default defineConfig({
   // renders it to HTML at build time (no client JS). MDX inherits these
   // because @astrojs/mdx extends this markdown config by default.
   markdown: {
-    remarkPlugins: [remarkMath, remarkMermaid],
+    remarkPlugins: [
+      remarkMath,
+      remarkMermaid,
+      () => (tree, file) => {
+        visit(tree, ['math', 'inlineMath'], () => {
+          const frontmatter = file.data.astro?.frontmatter;
+          if (frontmatter) frontmatter.hasMath = true;
+        });
+      },
+    ],
     rehypePlugins: [rehypeKatex],
   },
 
@@ -36,6 +47,7 @@ export default defineConfig({
     // /sitemap-index.xml + /sitemap-0.xml, built from every generated page.
     // Requires `site` above; it inherits whatever SITE_URL resolved to.
     sitemap(),
+    { name: 'prune-unused-images', hooks: { 'astro:build:done': pruneImages } },
   ],
 
   vite: {
