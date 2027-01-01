@@ -161,9 +161,11 @@ to inspect a generated card. The renderer lives in `src/lib/og-card.ts`.
 
 ## Deploying
 
-After a merge to `main`, GitHub Actions reads the public URL from Pages,
-sets `SITE_URL`, builds the site and publishes `dist/`. Pull requests run
-the checks without deploying to Pages. The existing Netlify integration
+A push to `main` triggers GitHub Actions to check, build and publish `dist/`
+to GitHub Pages. The `SITE_URL` repository variable selects the canonical
+HTTPS origin, falling back to the Pages URL. Keep it aligned with the custom
+domain in Pages settings. Website updates need no VM release or SSH restart.
+Pull requests run the checks without deploying to Pages. The existing Netlify integration
 uses `netlify.toml` to build and serve the same output.
 
 Use the repository root (the directory containing `astro.config.mjs`) as the build
@@ -182,9 +184,3 @@ For a local release preview, set `SITE_URL` in the shell, run `npm run build`,
 then run `npm run preview`. Check the canonical URL on a detail page and the
 origin in `/rss.xml`, `/robots.txt` and `/sitemap-index.xml`. Publish the contents
 of `dist/` at the domain root and configure the host to serve `404.html` for missing pages.
-
-The production site and the terminal portfolio share a VM. The repository
-variable `SITE_URL` sets the canonical origin for the Pages build. After the
-workflow succeeds, use its `github-pages` artifact for the VM release as
-described in the SSH project's README. Publishing to Pages alone does not
-switch the VM to a new release.
