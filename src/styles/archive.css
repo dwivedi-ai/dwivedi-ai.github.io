@@ -141,7 +141,7 @@
 }
 .archive-opening h1 {
   font:
-    400 var(--type-archive-title)/0.98 'Six Caps',
+    400 var(--type-archive-title)/0.98 'Portfolio Display',
     sans-serif;
   text-transform: uppercase;
   letter-spacing: var(--tracking-copy);
@@ -159,8 +159,17 @@
   align-items: center;
   gap: --spacing(3) --spacing(8);
 }
-.archive-page #controls[hidden] {
+.archive-page #controls[inert] {
   display: none;
+}
+@media (scripting: enabled) {
+  .archive-page #controls[inert] {
+    display: grid;
+    visibility: hidden;
+  }
+}
+.archive-page #count {
+  min-height: 1lh;
 }
 .archive-page #controls .field:focus-visible {
   outline: var(--focus-stroke) solid var(--current-blue);

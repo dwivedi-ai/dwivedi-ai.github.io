@@ -137,6 +137,17 @@ Published posts appear in `/blog/` and `/rss.xml`. The homepage shows up to
 three posts, prioritizing `featured: true` and filling remaining slots with
 the newest entries. Astro validates frontmatter in `src/content.config.ts`.
 
+## Link previews
+
+The homepage, Writing index and Projects index use the 1200 × 630 JPEGs in
+`public/og/`. Article cards use the frontmatter `cover`. Set `shareImage`
+to a relative image path to override the cover or use a photo from the article
+without adding it to the header. Project cards use `preview`. Entries with
+no image get a plain dark background.
+
+Run `npm run dev` and open `/og/blog/<slug>.jpg` or `/og/projects/<slug>.jpg`
+to inspect a generated card. The renderer lives in `src/lib/og-card.ts`.
+
 ## Design notes
 
 - The site serves its fonts locally. Six Caps sets the homepage and archive
@@ -171,3 +182,9 @@ For a local release preview, set `SITE_URL` in the shell, run `npm run build`,
 then run `npm run preview`. Check the canonical URL on a detail page and the
 origin in `/rss.xml`, `/robots.txt` and `/sitemap-index.xml`. Publish the contents
 of `dist/` at the domain root and configure the host to serve `404.html` for missing pages.
+
+The production site and the terminal portfolio share a VM. The repository
+variable `SITE_URL` sets the canonical origin for the Pages build. After the
+workflow succeeds, use its `github-pages` artifact for the VM release as
+described in the SSH project's README. Publishing to Pages alone does not
+switch the VM to a new release.

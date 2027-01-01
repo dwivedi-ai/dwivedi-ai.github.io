@@ -13,31 +13,13 @@ Status: **open** unless stated otherwise.
 
 ## 1. Social preview cards — `og:image` and `og:type`
 
-**Closed.** Every post gets its own generated card; everything else uses a
-site-wide one.
+**Closed.** The homepage and both archives use their own JPEGs from
+`public/og/`. The route `src/pages/og/[...slug].jpg.ts` generates a separate
+1200 × 630 preview for each article and project. Satori and resvg render the
+type, and Sharp layers it over a near-black background and any supplied image.
 
-`src/pages/og/[...slug].png.ts` enumerates the cards with `getStaticPaths` and
-renders each with `src/lib/og-card.ts` (satori → SVG, resvg → PNG) at build
-time. They land in `dist/og/` as static PNGs; adding a post adds its card with
-no extra step. ~10 cards, 272 KB total, ~3s of build.
-
-`BaseLayout` takes `ogImage` and `ogType` props, emits absolute URLs from
-`Astro.site`, and sets `twitter:card` to `summary_large_image`. `ReaderLayout`
-passes the post's card, `og:type="article"`, and `article:published_time` /
-`author` / `tag` through the head slot.
-
-Two constraints worth remembering before touching this:
-
-- **Fonts must be static TTFs committed to the repo** (`src/assets/fonts/`).
-  satori cannot read the Google Fonts `@import`, and its parser *throws* on a
-  variable font's `fvar` table — which is why JetBrains Mono here is the static
-  Regular from JetBrains' own repo, not the variable file Google Fonts serves.
-- **The palette is duplicated** as literals at the top of `og-card.ts`, because
-  satori has no notion of CSS custom properties. Change `theme.css` tokens and
-  these need changing too.
-
-Title sizing steps down at 38 and 58 characters; verified from 18 to 98
-characters, the longest wrapping to three lines without clipping.
+`BaseLayout` emits absolute image URLs for Open Graph and Twitter.
+`ReaderLayout` provides article metadata. See the README for image selection.
 
 ---
 

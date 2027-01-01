@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { structuredData, type Page } from '@/lib/structured-data';
 import SiteFooter from '@/components/site/SiteFooter.astro';
 import SiteHeader from '@/components/site/SiteHeader.astro';
 import { site, socialImage } from '@/config/site';
@@ -8,13 +9,15 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  page: Page | { kind: 'error' };
   ogType?: 'website' | 'article';
 }
 
 const {
+  page,
   title = site.title,
   description = site.description,
-  ogImage = '/og/default.png',
+  ogImage = '/og/home.jpg',
   ogType = 'website',
 } = Astro.props;
 
@@ -30,7 +33,19 @@ const ogImageUrl = new URL(ogImage, base).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="canonical" href={canonical} />
+    {page.kind === 'error' ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={structuredData(page, canonical, title, description, ogImageUrl)}
+        />
+      </>
+    )}
 
     <script is:inline>
       (() => {
@@ -85,7 +100,6 @@ const ogImageUrl = new URL(ogImage, base).href;
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content={String(socialImage.width)} />

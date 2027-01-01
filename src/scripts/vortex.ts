@@ -7,7 +7,7 @@ const vortices = [
   [0.98, 1.04, -0.43],
 ];
 
-const steps = 180;
+const steps = 90;
 
 function streamline(points = new Float32Array(steps * 2)) {
   let x = Math.random() * 6 - 3;
@@ -25,7 +25,7 @@ function streamline(points = new Float32Array(steps * 2)) {
       v += spin * dx;
     }
     // Limit speed near a core so the trail follows the curve.
-    const step = 0.012 / (0.36 + Math.hypot(u, v));
+    const step = 0.024 / (0.36 + Math.hypot(u, v));
     x += step * u;
     y += step * v;
   }
@@ -45,10 +45,11 @@ export function animateField(button: HTMLButtonElement) {
   let paused = false;
   let frame = 0;
   let last = 0;
+  let target = 0;
 
   function draw(now: number) {
     frame = requestAnimationFrame(draw);
-    if (now - last < 1000 / 30) return;
+    if (now - last < 1000 / 24) return;
     const elapsed = Math.min(now - last, 64) / 1000;
     last = now;
     const width = canvas.width;
@@ -57,6 +58,9 @@ export function animateField(button: HTMLButtonElement) {
     ctx.lineWidth = width / 620;
     ctx.lineCap = 'round';
     ctx.globalCompositeOperation = 'lighter';
+    // Spread initialization across frames to avoid blocking the first paint.
+    const count = Math.min(target, trails.length + Math.ceil(target / 12));
+    while (trails.length < count) trails.push(streamline());
     for (const trail of trails) {
       trail.phase += elapsed * trail.speed * playbackRate;
       if (trail.phase >= 1) {
@@ -69,10 +73,11 @@ export function animateField(button: HTMLButtonElement) {
       const x = points[2 * head];
       const y = points[2 * head + 1];
       const fade = Math.max(0, 1 - (x / 3.1) ** 4 - (y / 1.93) ** 4);
+      if (!fade) continue;
       ctx.globalAlpha = fade * Math.sin(Math.PI * phase) * 0.72;
       ctx.strokeStyle = speed > 0.26 ? '#b7dcff' : '#427fe7';
       ctx.beginPath();
-      for (let i = Math.max(0, head - 14); i <= head; i++) {
+      for (let i = Math.max(0, head - 7); i <= head; i++) {
         const j = 2 * i;
         const px = points[j] + fraction * (points[j + 2] - points[j]);
         const py = points[j + 1] + fraction * (points[j + 3] - points[j + 1]);
@@ -90,9 +95,8 @@ export function animateField(button: HTMLButtonElement) {
     const scale = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(button.clientWidth * scale);
     canvas.height = Math.round(button.clientHeight * scale);
-    const count = Math.round(button.clientWidth * 2);
-    while (trails.length < count) trails.push(streamline());
-    trails.length = count;
+    target = Math.round(button.clientWidth * 2);
+    if (trails.length > target) trails.length = target;
     frame = requestAnimationFrame(draw);
   }
 

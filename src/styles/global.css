@@ -17,43 +17,50 @@
 }
 
 @font-face {
-  font-family: 'Six Caps';
-  src: url('../assets/fonts/SixCaps.woff2?inline') format('woff2');
+  font-family: 'Portfolio Display';
+  src: url('../assets/fonts/PortfolioDisplay.woff2?inline') format('woff2');
   font-weight: 400;
   font-display: block;
 }
 
 @font-face {
   font-family: 'Instrument Serif';
-  src: url('/fonts/editorial/InstrumentSerif-Regular.ttf') format('truetype');
+  src: url('/fonts/editorial/InstrumentSerif-Regular.woff2') format('woff2');
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Instrument Serif';
-  src: url('/fonts/editorial/InstrumentSerif-Italic.ttf') format('truetype');
+  src: url('/fonts/editorial/InstrumentSerif-Italic.woff2') format('woff2');
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Tiro Devanagari Hindi';
-  src: url('/fonts/editorial/TiroDevanagariHindi.ttf') format('truetype');
+  src: url('/fonts/editorial/TiroDevanagariHindi.woff2') format('woff2');
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Geist Mono';
-  src: url('/fonts/editorial/GeistMono.ttf') format('truetype');
+  src: url('/fonts/editorial/GeistMono.woff2') format('woff2');
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'JetBrains Mono';
-  src: url('/fonts/editorial/JetBrainsMono.ttf') format('truetype');
+  src: url('/fonts/editorial/JetBrainsMono.woff2') format('woff2');
   font-style: normal;
+  font-display: swap;
+}
+
+/* Only the Hindi name uses this subset. Keep full script coverage for prose. */
+@font-face {
+  font-family: 'Tiro Signature';
+  src: url('/fonts/editorial/Signature.woff2') format('woff2');
   font-display: swap;
 }

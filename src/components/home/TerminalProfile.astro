@@ -1,0 +1,33 @@
+---
+import Icon from '@/components/site/Icon.astro';
+---
+
+<div class="terminal-profile">
+  <code>ssh dwivedi.si</code>
+  <button type="button" hidden aria-label="Copy SSH command" title="Copy SSH command">
+    <Icon name="copy" />
+  </button>
+  <span role="status">Try in terminal</span>
+</div>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('.terminal-profile button');
+  if (copy) {
+    const command = copy.parentElement!.querySelector('code')!;
+    const status = copy.parentElement!.querySelector('[role="status"]')!;
+    const label = status.textContent;
+    let timer: number;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      window.clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(command.textContent!.trim());
+        status.textContent = 'Copied';
+      } catch {
+        window.getSelection()?.selectAllChildren(command);
+        status.textContent = 'Copy manually';
+      }
+      timer = window.setTimeout(() => (status.textContent = label), 3000);
+    });
+  }
+</script>

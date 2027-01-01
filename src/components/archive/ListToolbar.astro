@@ -11,7 +11,7 @@ interface Props {
 const { tags, label, noun } = Astro.props;
 ---
 
-<div id="controls" data-list-filter={noun} hidden class="mt-10">
+<div id="controls" data-list-filter={noun} inert class="mt-10">
   <div class="relative">
     <Icon
       name="search"

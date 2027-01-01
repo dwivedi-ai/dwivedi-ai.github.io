@@ -1,131 +1,139 @@
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import satori from 'satori';
-import { createElement, type CSSProperties, type ReactNode } from 'react';
-import { socialImage, site } from '@/config/site';
+import type { ImageMetadata } from 'astro';
 import { Resvg } from '@resvg/resvg-js';
+import { createElement as h } from 'react';
+import satori, { type Font } from 'satori';
+import sharp from 'sharp';
+import { socialImage, site } from '@/config/site';
 
-const font = (file: string) => readFileSync(resolve(process.cwd(), 'src/assets/fonts', file));
-
-const serif = font('InstrumentSerif-Regular.ttf');
-const mono = font('JetBrainsMono-Regular.ttf');
-
-// Satori renders without a browser or CSS custom properties.
-const PAPER = '#fbfbf8';
-const INK = '#202420';
-const MUTED = '#5f6066';
-const FAINT = '#919195';
-const TERTIARY = '#456451';
-const RULE = '#d7d7e3';
-
-// Satori lays out social previews in image pixels during the build.
-const cardStyle = {
-  padding: '72px 80px',
-  labelSize: 22,
-  labelTracking: 3,
-  titleTracking: -1,
-  gap: 26,
-  ruleWidth: 96,
-  stroke: 2,
-} as const;
-
-function element(type: 'div', style: CSSProperties, children?: ReactNode) {
-  return createElement(type, { style }, children);
-}
-
-type CardInput = {
-  eyebrow: string;
+export type CardInput = {
   title: string;
-  footerLeft?: string;
-  footerRight?: string;
+  label: string;
+  ending?: string;
+  footer: string;
+  image?: ImageMetadata;
 };
 
-const titleSize = (title: string) => (title.length > 58 ? 62 : title.length > 38 ? 74 : 88);
+const fonts: Font[] = [
+  { name: 'Serif', data: readFileSync('src/assets/fonts/InstrumentSerif-Regular.ttf') },
+  {
+    name: 'Serif',
+    style: 'italic',
+    data: readFileSync('src/assets/fonts/InstrumentSerif-Italic.ttf'),
+  },
+  { name: 'Mono', data: readFileSync('src/assets/fonts/JetBrainsMono-Regular.ttf') },
+];
+const { width, height } = socialImage;
+const inset = 72;
+const paper = '#030508';
 
-export async function renderCard({
-  eyebrow,
-  title,
-  footerLeft = site.name,
-  footerRight = '',
-}: CardInput): Promise<Buffer> {
-  const card = element(
-    'div',
-    {
-      width: '100%',
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'space-between',
-      background: PAPER,
-      padding: cardStyle.padding,
-      fontFamily: 'Instrument Serif',
-    },
-    [
-      // Eyebrow + short rule
-      element('div', { display: 'flex', flexDirection: 'column' }, [
-        element(
-          'div',
-          {
-            display: 'flex',
-            fontFamily: 'JetBrains Mono',
-            fontSize: cardStyle.labelSize,
-            letterSpacing: cardStyle.labelTracking,
-            textTransform: 'uppercase',
-            color: TERTIARY,
-          },
-          eyebrow,
-        ),
-        element('div', {
-          marginTop: cardStyle.gap,
-          width: cardStyle.ruleWidth,
-          height: cardStyle.stroke,
-          background: RULE,
-          display: 'flex',
-        }),
-      ]),
+// Keep the artwork on the right and fade it into the title area.
+async function artwork(image: ImageMetadata) {
+  const source = (image as ImageMetadata & { fsPath: string }).fsPath;
+  if (!source) throw new Error('Missing source path for social image: ' + image.src);
+  const mask =
+    Buffer.from(`<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <linearGradient id="fade">
+      <stop offset="32%" stop-color="white" stop-opacity="0"/>
+      <stop offset="52%" stop-color="white" stop-opacity=".12"/>
+      <stop offset="76%" stop-color="white"/>
+    </linearGradient>
+    <rect width="100%" height="100%" fill="url(#fade)"/>
+  </svg>`);
+  const artWidth = Math.round(width * 0.68);
+  return sharp(source)
+    .rotate()
+    .resize(artWidth, Math.round(height * 1.25))
+    .extract({ left: 0, top: Math.round(height * 0.125), width: artWidth, height })
+    .extend({ left: width - artWidth, background: paper })
+    .composite([{ input: mask, blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+}
 
-      element(
-        'div',
-        {
-          display: 'flex',
-          fontSize: titleSize(title),
-          lineHeight: 1.1,
-          color: INK,
-          letterSpacing: cardStyle.titleTracking,
-        },
-        title,
-      ),
+async function lettering({ title, label, ending, footer, image }: CardInput) {
+  const maxWidth = image ? 656 : width - 2 * inset;
+  const words = title.split(/\s+/);
+  const italicStart =
+    ending && title.endsWith(ending) ? words.length - ending.split(' ').length : words.length;
 
-      element(
-        'div',
-        {
+  // Measure the actual glyphs so wide names and multi-line titles fit the same canvas.
+  for (let size = image ? 136 : 156; size >= 32; size -= 4) {
+    let fits = true;
+    const heading = h(
+      'div',
+      {
+        id: 'title',
+        style: {
           display: 'flex',
-          justifyContent: 'space-between',
+          flexWrap: 'wrap',
           alignItems: 'center',
-          fontFamily: 'JetBrains Mono',
-          fontSize: cardStyle.labelSize,
-          color: MUTED,
-          borderTop: `${cardStyle.stroke}px solid ${RULE}`,
-          paddingTop: cardStyle.gap,
+          width: maxWidth,
+          fontFamily: 'Serif',
+          fontSize: size,
+          letterSpacing: '-0.035em',
+          lineHeight: 1.02,
+          columnGap: size * 0.17,
         },
-        [
-          element('div', { display: 'flex' }, footerLeft),
-          element('div', { display: 'flex', color: FAINT }, footerRight),
-        ],
+      },
+      words.map((word, i) =>
+        h(
+          'span',
+          {
+            style: {
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+              fontStyle: i >= italicStart ? 'italic' : 'normal',
+            },
+          },
+          word,
+        ),
       ),
-    ],
-  );
+    );
+    const card = h(
+      'div',
+      {
+        style: {
+          width,
+          height,
+          padding: inset,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          color: '#fff',
+          fontFamily: 'Mono',
+        },
+      },
+      h(
+        'div',
+        {
+          style: { fontSize: 26, letterSpacing: 1.8, color: '#bad5f3', textTransform: 'uppercase' },
+        },
+        site.name + '   /   ' + label,
+      ),
+      heading,
+      h('div', { style: { fontSize: 26, color: '#d6e5f7' } }, footer),
+    );
+    const svg = await satori(card, {
+      width,
+      height,
+      fonts,
+      onNodeDetected(node) {
+        if (node.props.id === 'title' && node.height > height * 0.53) fits = false;
+        if (node.type === 'span' && node.width > maxWidth) fits = false;
+      },
+    });
+    if (fits) return new Resvg(svg).render().asPng();
+  }
+  throw new Error('Social title does not fit: ' + title);
+}
 
-  const svg = await satori(card, {
-    width: socialImage.width,
-    height: socialImage.height,
-    fonts: [
-      { name: 'Instrument Serif', data: serif, weight: 400, style: 'normal' },
-      { name: 'JetBrains Mono', data: mono, weight: 400, style: 'normal' },
-    ],
-  });
-
-  return Buffer.from(
-    new Resvg(svg, { fitTo: { mode: 'width', value: socialImage.width } }).render().asPng(),
-  );
+export async function renderCard(input: CardInput) {
+  const layers: sharp.OverlayOptions[] = [];
+  if (input.image) layers.push({ input: await artwork(input.image) });
+  layers.push({ input: Buffer.from(await lettering(input)) });
+  return sharp({ create: { width, height, channels: 3, background: paper } })
+    .composite(layers)
+    .jpeg({ quality: 92, mozjpeg: true })
+    .toBuffer();
 }

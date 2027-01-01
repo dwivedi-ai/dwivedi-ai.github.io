@@ -8,6 +8,7 @@ const blog = defineCollection({
       title: z.string(),
       description: z.string(),
       cover: image().optional(),
+      shareImage: image().optional(),
       italicEnding: z.string().optional(),
       showDescription: z.boolean().default(true),
       date: z.coerce.date(),

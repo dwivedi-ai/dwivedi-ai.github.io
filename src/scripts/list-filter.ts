@@ -70,5 +70,5 @@ export function initListFilter() {
   sort.addEventListener('change', applyOrder);
   applyOrder();
   applyFilter();
-  controls.hidden = false;
+  controls.inert = false;
 }

@@ -1,9 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import poster from '@/assets/home/vortex.webp';
 ---
 
 <button class="vortex" type="button" disabled aria-label="Pause vortex animation">
-  <img src={poster.src} width={poster.width} height={poster.height} alt="" />
+  <Image
+    src={poster}
+    alt=""
+    widths={[560, 800, 1080, 1200]}
+    sizes="(max-width: 47.5rem) 90vw, min(43vw, 32rem)"
+    quality={80}
+    loading="eager"
+    fetchpriority="low"
+  />
   <canvas aria-hidden="true"></canvas>
 </button>
 

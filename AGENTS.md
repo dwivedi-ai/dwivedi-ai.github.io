@@ -306,7 +306,7 @@ These are upheld throughout; preserve them in any change.
 - `dist/` and `.astro/` are gitignored build artifacts. Never hand-edit them.
   `.astro/` holds generated content types — if `astro:content` types look stale,
   `npm run check` regenerates them.
-- Global CSS embeds Six Caps from `src/assets/fonts/` and loads the other local fonts from `public/fonts/`. The OG renderer uses static fonts in `src/assets/fonts/`.
+- Global CSS embeds the Portfolio Display subset of Six Caps from `src/assets/fonts/` and loads the other local fonts from `public/fonts/`. The OG renderer uses static fonts in `src/assets/fonts/`.
 - `src/env.d.ts` is a one-line Astro client reference. Leave it.
 - The dev server default is port 4321.
 

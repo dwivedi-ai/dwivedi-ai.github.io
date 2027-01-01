@@ -12,6 +12,7 @@ const plain = (s: string) =>
   s
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
+    .replace(/ ([,.!?])/g, '$1')
     .trim();
 
 export async function GET(context: APIContext) {
@@ -58,8 +59,8 @@ export async function GET(context: APIContext) {
     '## Pages',
     '',
     `- [Home](${abs('/')}): ${homeSections.map((section) => section.heading.toLowerCase()).join(', ')}.`,
-    `- [Writing index](${abs('/blog')}): all posts, searchable and filterable by tag.`,
-    `- [Projects](${abs('/projects')}): everything above, selected work first.`,
+    `- [Writing index](${abs('/blog/')}): all posts, searchable and filterable by tag.`,
+    `- [Projects](${abs('/projects/')}): everything above, selected work first.`,
     '',
     '## Optional',
     '',

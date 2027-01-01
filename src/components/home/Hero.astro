@@ -1,4 +1,5 @@
 ---
+import TerminalProfile from './TerminalProfile.astro';
 import VortexField from './VortexField.astro';
 import { identity } from '@/data/identity';
 ---
@@ -14,8 +15,14 @@ import { identity } from '@/data/identity';
   </h1>
   <VortexField />
   <p class="profile-role">{identity.role}.</p>
-  <p class="profile-intro rich">
-    {identity.title} at <a href={identity.orgUrl}>{identity.org}</a>, {identity.work}. I also make
-    films for <a href={identity.youtube.url}>{identity.youtube.name}</a>.
-  </p>
+  <div class="profile-intro">
+    <p class="rich">
+      {identity.title} at <a href={identity.orgUrl}>{identity.org}</a>, {identity.work}. I’m the
+      creator of{' '}
+      <span class="inline-block">
+        <a href={identity.youtube.url}>{identity.youtube.name}</a>.
+      </span>
+    </p>
+    <TerminalProfile />
+  </div>
 </header>

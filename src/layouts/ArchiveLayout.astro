@@ -2,14 +2,21 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 interface Props {
+  notFound?: boolean;
   heading: string;
+  ogImage?: string;
   title: string;
   description: string;
 }
 const { heading, title, description } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  page={{ kind: Astro.props.notFound ? 'error' : 'archive' }}
+  ogImage={Astro.props.ogImage}
+  title={title}
+  description={description}
+>
   <div class="archive-page">
     <header class="archive-opening">
       <div class="opening-title">

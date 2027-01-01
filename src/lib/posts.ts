@@ -22,4 +22,4 @@ export function collectTags(posts: Awaited<ReturnType<typeof getPublishedPosts>>
 
 export const totalPages = (count: number) => Math.max(1, Math.ceil(count / PAGE_SIZE));
 
-export const pageHref = (n: number) => (n <= 1 ? '/blog' : `/blog/page/${n}`);
+export const pageHref = (n: number) => (n <= 1 ? '/blog/' : `/blog/page/${n}/`);

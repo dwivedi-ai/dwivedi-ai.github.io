@@ -28,8 +28,9 @@ const { posts, tags, page, pages } = Astro.props;
 
 <ArchiveLayout
   heading="Writing"
+  ogImage="/og/blog.jpg"
   title={`Writing · page ${page} · ${site.name}`}
-  description="Essays and research notes."
+  description={`Essays and research notes by ${site.name}, page ${page} of ${pages}.`}
 >
   <Fragment slot="intro">
     Page {page} of {pages}
